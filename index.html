@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Karnataka | Digital Heritage Portal</title>
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">Heritage<span> Karnataka</span></a>
+
+        <nav>
+            <a href="#home" data-en="Home" data-kn="ಮುಖಪುಟ">Home</a>
+            <a href="#historical" data-en="Historical" data-kn="ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು">Historical</a>
+            <a href="#cultural" data-en="Cultural" data-kn="ಸಂಸ್ಕೃತಿ">Cultural</a>
+            <a href="#traditional" data-en="Traditions" data-kn="ಸಂಪ್ರದಾಯಗಳು">Traditions</a>
+            <a href="#artisans" data-en="Artisans" data-kn="ಕುಶಲಕರ್ಮಿಗಳು">Artisans</a>
+        </nav>
+
+        <button id="languageBtn" class="language-btn">ಕನ್ನಡ</button>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow"
+                   data-en="DISCOVER THE HERITAGE OF KARNATAKA"
+                   data-kn="ಕರ್ನಾಟಕದ ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ">
+                    DISCOVER THE HERITAGE OF KARNATAKA
+                </p>
+
+                <h1 data-en="Every Place Has a Story"
+                    data-kn="ಪ್ರತಿಯೊಂದು ಸ್ಥಳಕ್ಕೂ ಒಂದು ಕಥೆಯಿದೆ">
+                    Every Place Has a Story
+                </h1>
+
+                <p class="hero-description"
+                   data-en="Explore Karnataka's historical monuments, vibrant culture, timeless traditions and talented artisans."
+                   data-kn="ಕರ್ನಾಟಕದ ಐತಿಹಾಸಿಕ ಸ್ಮಾರಕಗಳು, ವೈವಿಧ್ಯಮಯ ಸಂಸ್ಕೃತಿ, ಸಂಪ್ರದಾಯಗಳು ಮತ್ತು ಪ್ರತಿಭಾವಂತ ಕುಶಲಕರ್ಮಿಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.">
+                    Explore Karnataka's historical monuments, vibrant
+                    culture, timeless traditions and talented artisans.
+                </p>
+
+                <a href="#explore" class="primary-btn"
+                   data-en="Explore Heritage ↓"
+                   data-kn="ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ ↓">
+                    Explore Heritage ↓
+                </a>
+            </div>
+        </section>
+
+        <section class="district-section" id="explore">
+            <div class="section-heading">
+                <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+                <h2 data-en="Explore by District"
+                    data-kn="ಜಿಲ್ಲೆಯ ಮೂಲಕ ಅನ್ವೇಷಿಸಿ">Explore by District</h2>
+                <p data-en="Discover the heritage of your district or explore another part of Karnataka."
+                   data-kn="ನಿಮ್ಮ ಜಿಲ್ಲೆಯ ಪರಂಪರೆಯನ್ನು ಅಥವಾ ಕರ್ನಾಟಕದ ಇತರ ಜಿಲ್ಲೆಗಳ ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ.">
+                    Discover the heritage of your district or explore
+                    another part of Karnataka.
+                </p>
+            </div>
+
+            <div class="district-controls">
+                <select id="districtSelect" aria-label="Choose district">
+                    <option value="All">All Districts</option>
+                    <option value="Vijayanagara">Vijayanagara</option>
+                    <option value="Mysuru">Mysuru</option>
+                    <option value="Bagalkote">Bagalkote</option>
+                    <option value="Shivamogga">Shivamogga</option>
+                    <option value="Udupi">Udupi</option>
+                    <option value="Bengaluru Urban">Bengaluru Urban</option>
+                </select>
+
+                <input type="search" id="searchInput"
+                       placeholder="Search heritage..."
+                       aria-label="Search heritage">
+            </div>
+        </section>
+
+        <section class="content-section" id="historical">
+            <div class="section-heading">
+                <p class="eyebrow">THE STORIES OF OUR PAST</p>
+                <h2 data-en="Historical Places" data-kn="ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು">
+                    Historical Places
+                </h2>
+                <p data-en="Discover monuments and architectural wonders."
+                   data-kn="ಐತಿಹಾಸಿಕ ಸ್ಮಾರಕಗಳು ಮತ್ತು ವಾಸ್ತುಶಿಲ್ಪದ ಅದ್ಭುತಗಳನ್ನು ತಿಳಿಯಿರಿ.">
+                    Discover monuments and architectural wonders.
+                </p>
+            </div>
+
+            <div class="card-grid" id="historicalGrid"></div>
+        </section>
+
+        <section class="content-section tinted" id="cultural">
+            <div class="section-heading">
+                <p class="eyebrow">CELEBRATING OUR IDENTITY</p>
+                <h2 data-en="Culture & Festivals" data-kn="ಸಂಸ್ಕೃತಿ ಮತ್ತು ಹಬ್ಬಗಳು">
+                    Culture & Festivals
+                </h2>
+                <p data-en="Experience the art, celebrations and cultural expressions of Karnataka."
+                   data-kn="ಕರ್ನಾಟಕದ ಕಲೆ, ಆಚರಣೆಗಳು ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಅನುಭವಿಸಿ.">
+                    Experience the art, celebrations and cultural expressions
+                    of Karnataka.
+                </p>
+            </div>
+
+            <div class="card-grid" id="culturalGrid"></div>
+        </section>
+
+        <section class="content-section" id="traditional">
+            <div class="section-heading">
+                <p class="eyebrow">TRADITIONS PASSED THROUGH GENERATIONS</p>
+                <h2 data-en="Traditional Heritage" data-kn="ಸಾಂಪ್ರದಾಯಿಕ ಪರಂಪರೆ">
+                    Traditional Heritage
+                </h2>
+                <p data-en="Learn about traditional crafts, occupations and skills."
+                   data-kn="ಸಾಂಪ್ರದಾಯಿಕ ಕರಕುಶಲ ಕಲೆಗಳು, ವೃತ್ತಿಗಳು ಮತ್ತು ಕೌಶಲ್ಯಗಳನ್ನು ತಿಳಿಯಿರಿ.">
+                    Learn about traditional crafts, occupations and skills.
+                </p>
+            </div>
+
+            <div class="card-grid" id="traditionalGrid"></div>
+        </section>
+
+        <section class="artisan-banner" id="artisans">
+            <div>
+                <p class="eyebrow">KEEP TRADITIONS ALIVE</p>
+                <h2 data-en="Celebrating Our Artisans"
+                    data-kn="ನಮ್ಮ ಕುಶಲಕರ್ಮಿಗಳಿಗೆ ಗೌರವ">
+                    Celebrating Our Artisans
+                </h2>
+                <p data-en="Discover handmade crafts and the talented people behind them."
+                   data-kn="ಕೈಯಿಂದ ತಯಾರಿಸಿದ ಕರಕುಶಲ ವಸ್ತುಗಳನ್ನು ಮತ್ತು ಅವುಗಳನ್ನು ತಯಾರಿಸುವ ಪ್ರತಿಭಾವಂತರನ್ನು ತಿಳಿಯಿರಿ.">
+                    Discover handmade crafts and the talented people behind them.
+                </p>
+                <button class="primary-btn" id="artisanBtn"
+                        data-en="Explore Artisans"
+                        data-kn="ಕುಶಲಕರ್ಮಿಗಳನ್ನು ಅನ್ವೇಷಿಸಿ">
+                    Explore Artisans
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Heritage Karnataka | Digital Heritage & Cultural Portal</p>
+        <p>Preserving our past, inspiring our future.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
