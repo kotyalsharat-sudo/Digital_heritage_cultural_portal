@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heritage Details | Karnataka</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-page {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 24px;
+        }
+        .detail-image {
+            width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .detail-description {
+            margin: 20px 0;
+            color: #746c64;
+            font-size: 17px;
+        }
+        .back-link {
+            color: #713d2b;
+            text-decoration: none;
+        }
+        #detailStatus {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">Heritage<span> Karnataka</span></a>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="detail-page">
+        <p class="eyebrow">DISCOVER KARNATAKA</p>
+        <div id="detailStatus">Loading heritage details...</div>
+        <div id="detailContent"></div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="details.js"></script>
+</body>
+</html>
