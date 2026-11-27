@@ -36,6 +36,8 @@ The second migration makes the artisan image bucket private, adds durable image 
 
 The hardening migration exposes public artisan cards through an approved-only view without contact details. Contact information remains available only to the profile owner and authorized administrators.
 
+The hardening migration also enables RLS on `heritage_places`, grants public reads only to approved records, and adds admin-only write access through `public.is_portal_admin()`. PostgreSQL policies are permissive by default: before applying it, inspect every existing heritage-place policy and remove or tighten any policy that grants broader public writes or reads than intended. Neither migration has been applied to the live project.
+
 Only after both migrations succeed and RLS/Storage policies are verified should an operator set `window.PORTAL_MODERATION_SCHEMA_READY = true` in `supabase-config.js`. Until then, artisan submissions and moderation queries remain gated and the public heritage directory uses only the existing deployed data.
 
 ## Storage
@@ -45,6 +47,8 @@ Artisan uploads use the private `artisan-work` bucket. Files are limited to JPEG
 ## Administrator provisioning
 
 Before administrators can use `admin.html`, add an authorized user's UUID to `public.admin_users` using a trusted database session, or set `app_metadata.role = 'admin'` through Supabase Auth's server-side administration API. Do not create a public administrator registration page. Frontend checks are only for presentation; RLS and `public.is_portal_admin()` must authorize every administrative operation.
+
+The dashboard uses the `is_portal_admin()` RPC before showing any management interface, then relies on table RLS for all reads and writes. It supports artisan/product review, searchable status filters, and add/edit/approval controls for heritage, culture, and craft records. It intentionally remains unavailable while `PORTAL_MODERATION_SCHEMA_READY` is false.
 
 ## Static deployment
 

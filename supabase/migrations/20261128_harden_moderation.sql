@@ -70,6 +70,19 @@ where status = 'approved';
 
 grant select on public.approved_artisan_profiles to anon, authenticated;
 
+alter table public.heritage_places enable row level security;
+
+drop policy if exists "public read approved heritage places" on public.heritage_places;
+create policy "public read approved heritage places" on public.heritage_places
+  for select to anon, authenticated
+  using (is_approved is true);
+
+drop policy if exists "admins manage heritage places" on public.heritage_places;
+create policy "admins manage heritage places" on public.heritage_places
+  for all to authenticated
+  using (public.is_portal_admin())
+  with check (public.is_portal_admin());
+
 drop policy if exists "artisans insert own profile" on public.artisan_profiles;
 create policy "artisans insert own profile" on public.artisan_profiles
   for insert to authenticated
