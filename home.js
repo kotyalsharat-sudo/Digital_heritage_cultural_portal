@@ -55,7 +55,7 @@ async function loadStats(){
   const {count:placeCount,error:placeError}=await supabaseClient.from("heritage_places").select("id",{count:"exact",head:true}).eq("is_approved",true);
   if(!placeError&&typeof placeCount==="number")document.getElementById("placeStat").textContent=placeCount;
   if(window.PORTAL_MODERATION_SCHEMA_READY!==true)return;
-  const {count:artisanCount,error:artisanError}=await supabaseClient.from("artisan_profiles").select("id",{count:"exact",head:true}).eq("status","approved");
+  const {count:artisanCount,error:artisanError}=await supabaseClient.from("approved_artisan_profiles").select("id",{count:"exact",head:true});
   if(!artisanError&&typeof artisanCount==="number")document.getElementById("artisanStat").textContent=artisanCount;
   const [culture,crafts]=await Promise.all([
     supabaseClient.from("cultural_entries").select("id",{count:"exact",head:true}).eq("status","approved"),

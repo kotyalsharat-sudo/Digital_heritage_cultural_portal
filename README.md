@@ -25,19 +25,26 @@ Do not open the HTML files through `file://`; Supabase authentication and module
 
 The existing Supabase URL and publishable key are in `supabase-config.js`. Only the publishable key belongs in frontend code.
 
-Apply the migration in `supabase/migrations/20261127_portal_moderation.sql` with the Supabase SQL Editor or Supabase CLI:
+The live project currently does not expose the artisan, culture or craft tables through its public API. The moderation setup is therefore disabled by default. Do not apply either moderation migration until an authorized operator has reviewed the live schema, existing RLS policies, Storage policies and bucket configuration with privileged access.
 
-```sh
-supabase db push
-```
+After that review, apply the migrations in order:
 
-Before administrators can use `admin.html`, add the signed-in administrator's user UUID to `public.admin_users`, or set `app_metadata.role = 'admin'` through Supabase Auth's server-side administration API. Do not create a public administrator registration page.
+1. `supabase/migrations/20261127_portal_moderation.sql`
+2. `supabase/migrations/20261128_harden_moderation.sql`
 
-The migration enables RLS for submitted profiles and products. Artisan submissions are pending by default, and public queries only expose approved profiles.
+The second migration makes the artisan image bucket private, adds durable image paths and resets owner-edited submissions to pending. It assumes the first migration created the moderation tables, helper function and bucket. It has not been applied or tested against the live database.
+
+The hardening migration exposes public artisan cards through an approved-only view without contact details. Contact information remains available only to the profile owner and authorized administrators.
+
+Only after both migrations succeed and RLS/Storage policies are verified should an operator set `window.PORTAL_MODERATION_SCHEMA_READY = true` in `supabase-config.js`. Until then, artisan submissions and moderation queries remain gated and the public heritage directory uses only the existing deployed data.
 
 ## Storage
 
-The migration creates the `artisan-work` Storage bucket and owner-folder policies. Uploads are limited to JPEG, PNG and WebP and 5 MB. Public bucket access should be used only for approved work; pending submissions should remain outside public listings.
+Artisan uploads use the private `artisan-work` bucket. Files are limited to JPEG, PNG and WebP and 5 MB, stored under the authenticated user's folder and referenced by object path rather than an expiring signed URL. Public signed URLs are only generated for approved work. Pending and rejected submissions remain private.
+
+## Administrator provisioning
+
+Before administrators can use `admin.html`, add an authorized user's UUID to `public.admin_users` using a trusted database session, or set `app_metadata.role = 'admin'` through Supabase Auth's server-side administration API. Do not create a public administrator registration page. Frontend checks are only for presentation; RLS and `public.is_portal_admin()` must authorize every administrative operation.
 
 ## Static deployment
 

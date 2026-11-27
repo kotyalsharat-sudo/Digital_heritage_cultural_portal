@@ -508,3 +508,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .story-card .culture-source-link{display:inline-block;margin:10px 0 0 14px;font-size:13px}
 @media(max-width:900px){.culture-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.category-page{padding:30px 5% 60px}.category-filters{gap:10px}.culture-grid{grid-template-columns:1fr}.culture-card-image{height:210px}.culture-card-copy{padding:18px}.culture-detail-figure img{min-height:220px}.story-image img{height:190px}}
+
+.artisan-page{max-width:1280px;margin:0 auto;padding:35px 6% 80px;min-height:70vh}
+.schema-notice{max-width:900px;margin:0 auto 30px;padding:18px 20px;border:1px solid #d5b684;border-radius:8px;background:#f7efdf;color:#654724;line-height:1.6}
+.artisan-directory>h2,.auth-panel>h2{font:600 26px Georgia,serif;color:var(--forest);margin:0 0 18px}
+.auth-panel{align-self:start;box-shadow:0 8px 24px rgba(34,54,38,.06)}
+.auth-panel h3{font:600 21px Georgia,serif;color:var(--forest)}
+.submission-hint{font-size:13px;line-height:1.55;color:var(--muted)}
+.form-field small{font-size:12px;color:var(--muted)}
+.secondary-btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #cfc4b4;border-radius:6px;background:#fff;color:var(--forest);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.artisan-page [hidden]{display:none!important}
+.secondary-btn:hover{background:#f5eee4}
+.artisan-image-fallback{height:190px;display:grid;place-items:center;padding:18px;text-align:center;background:linear-gradient(145deg,#dfe8df,#c9d8ca 50%,#e7d8c4);color:#4b5b4b;font-size:13px}
+.product-submissions{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.product-submissions fieldset{min-width:0;margin:20px 0 0;padding:20px;border:1px solid var(--line);border-radius:8px}
+.product-submissions fieldset:disabled{opacity:.68}
+.product-submissions legend{padding:0 8px;font:600 18px Georgia,serif;color:var(--forest)}
+.my-products{display:grid;gap:12px}
+.my-product-card{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.my-product-card>img{width:100px;height:100px;object-fit:cover;border-radius:5px}
+.my-product-card h4{margin:8px 0 4px;color:var(--forest)}
+.my-product-card p{margin:4px 0 10px;color:var(--muted);font-size:13px}
+.product-rejection{color:#842b24!important}
+.my-product-card .secondary-btn{padding:8px 11px;font-size:12px}
+.artisan-filters{margin-bottom:20px}
+@media(max-width:600px){.artisan-page{padding:28px 5% 60px}.artisan-layout{gap:20px}.auth-panel{padding:18px}.product-submissions fieldset{padding:14px}.my-product-card{grid-template-columns:75px 1fr}.my-product-card>img{width:75px;height:75px}}

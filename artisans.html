@@ -1,63 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#163b2b">
   <title>Artisans | Heritage Karnataka</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="navbar">
-  <a href="index.html" class="logo">Heritage<span> Karnataka</span></a>
-  <nav aria-label="Primary navigation"><a href="index.html">Home</a><a href="districts.html">Historical Places</a><a href="category.html?category=Cultural">Culture & Festivals</a></nav>
-  <button id="languageBtn" class="language-btn" type="button">ಕನ್ನಡ</button>
-</header>
-<main class="inner-page">
-  <div class="section-heading"><p class="eyebrow">KEEP TRADITIONS ALIVE</p><h1>Artisans of Karnataka</h1><p>Approved artisan profiles and handmade products.</p></div>
-  <div class="filter-bar"><input id="artisanSearch" type="search" placeholder="Search artisans or crafts" aria-label="Search artisans"><select id="artisanDistrict" aria-label="Filter by district"><option value="">All districts</option></select></div>
-  <div id="publicStatus" class="status-message" hidden></div>
-  <div class="artisan-layout">
-    <section><div id="artisanGrid" class="artisan-grid"><p class="empty-message">Loading artisans...</p></div></section>
-    <aside class="auth-panel">
-      <div id="authArea">
-        <h2>Artisan account</h2><p>Sign in or create an account to submit your profile and products.</p>
-        <form id="authForm">
-          <div class="form-field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
-          <div class="form-field"><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></div>
-          <div class="form-actions"><button class="primary-btn" type="submit">Sign in</button><button class="language-btn" type="button" id="signUpBtn">Create account</button></div>
-        </form>
+  <header class="site-header">
+    <a class="brand" href="index.html">Heritage <span>Karnataka</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="districts.html">Places</a>
+      <a href="category.html?category=Cultural">Culture</a>
+      <a href="category.html?category=Traditional">Crafts</a>
+      <a href="artisans.html">Artisans</a>
+    </nav>
+    <button class="language-switch" type="button" aria-label="Switch to Kannada">ಕನ್ನಡ</button>
+  </header>
+
+  <main class="artisan-page">
+    <section class="category-hero">
+      <p class="eyebrow">KEEP TRADITIONS ALIVE</p>
+      <h1>Artisans of Karnataka</h1>
+      <p>Discover approved artisan profiles and handmade work, or submit your practice for review.</p>
+    </section>
+
+    <div id="schemaNotice" class="schema-notice" role="status">
+      Artisan submissions are paused until the moderation schema and its security policies are deployed and verified. Existing accounts and records are not changed.
+    </div>
+
+    <section id="artisanExperience" hidden>
+      <div class="filter-bar category-filters artisan-filters">
+        <label>
+          <span>Search artisans or crafts</span>
+          <input id="artisanSearch" type="search" placeholder="Search name, craft or description">
+        </label>
+        <label>
+          <span>District</span>
+          <select id="artisanDistrict"><option value="">All districts</option></select>
+        </label>
       </div>
-      <div id="profileArea" hidden>
-        <h2>My submission</h2><div id="submissionStatus" class="status-message" hidden></div>
-        <form id="profileForm">
-          <div class="form-grid">
-            <div class="form-field"><label for="profileName">Name</label><input id="profileName" required minlength="2"></div>
-            <div class="form-field"><label for="profileDistrict">District</label><select id="profileDistrict" required></select></div>
-            <div class="form-field full"><label for="profileCraft">Craft or traditional art</label><input id="profileCraft" required></div>
-            <div class="form-field full"><label for="profileDescription">Background and description</label><textarea id="profileDescription" rows="5" required minlength="20"></textarea></div>
-            <div class="form-field full"><label for="profileContact">Contact information</label><input id="profileContact"></div>
-            <div class="form-field full"><label for="profilePhoto">Profile photograph</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+      <p id="publicStatus" class="category-status" role="status" hidden></p>
+
+      <div class="artisan-layout">
+        <section class="artisan-directory" aria-label="Approved artisans">
+          <h2>Approved artisan community</h2>
+          <div id="artisanGrid" class="artisan-grid"></div>
+        </section>
+
+        <aside class="auth-panel">
+          <div id="authArea">
+            <h2>Artisan account</h2>
+            <p>Sign in or create an account to submit a profile and products.</p>
+            <form id="authForm">
+              <div class="form-field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
+              <div class="form-field"><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></div>
+              <div class="form-actions"><button class="primary-btn" type="submit">Sign in</button><button class="secondary-btn" type="button" id="signUpBtn">Create account</button></div>
+            </form>
           </div>
-          <div class="form-actions"><button class="primary-btn" type="submit">Save submission</button><button class="language-btn" type="button" id="signOutBtn">Sign out</button></div>
-        </form>
-        <h3 style="margin-top:24px">Submit a product</h3>
-        <form id="productForm">
-          <div class="form-grid">
-            <div class="form-field"><label for="productName">Product name</label><input id="productName" required></div>
-            <div class="form-field"><label for="productCategory">Craft category</label><input id="productCategory" required></div>
-            <div class="form-field full"><label for="productDescription">Description</label><textarea id="productDescription" rows="3" required></textarea></div>
-            <div class="form-field"><label for="productPrice">Price (optional)</label><input id="productPrice" type="number" min="0" step="0.01"></div>
-            <div class="form-field"><label for="productPhoto">Photograph</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div>
+
+          <div id="profileArea" hidden>
+            <h2>My artisan profile</h2>
+            <div id="submissionStatus" class="status-message" role="status" hidden></div>
+            <p class="submission-hint">Editing a profile sends it back to pending review. Contact information is not shown publicly.</p>
+            <form id="profileForm">
+              <div class="form-grid">
+                <div class="form-field"><label for="profileName">Name</label><input id="profileName" required minlength="2" maxlength="120"></div>
+                <div class="form-field"><label for="profileDistrict">District</label><select id="profileDistrict" required></select></div>
+                <div class="form-field full"><label for="profileCraft">Craft or traditional art</label><select id="profileCraft" required></select></div>
+                <div class="form-field full" id="profileCraftOtherField" hidden><label for="profileCraftOther">Describe your craft</label><input id="profileCraftOther" maxlength="120"></div>
+                <div class="form-field full"><label for="profileDescription">Background and description</label><textarea id="profileDescription" rows="5" required minlength="20" maxlength="3000"></textarea></div>
+                <div class="form-field full"><label for="profileContact">Contact information (private)</label><input id="profileContact" maxlength="300" autocomplete="tel"></div>
+                <div class="form-field full"><label for="profilePhoto">Profile photograph</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP; maximum 5 MB.</small></div>
+              </div>
+              <div class="form-actions"><button class="primary-btn" type="submit">Save profile for review</button><button class="secondary-btn" type="button" id="signOutBtn">Sign out</button></div>
+            </form>
+
+            <section class="product-submissions" aria-labelledby="productHeading">
+              <h3 id="productHeading">My product submissions</h3>
+              <p id="productRequirement" class="submission-hint">Products can be submitted after your artisan profile is approved.</p>
+              <div id="myProducts" class="my-products" aria-live="polite"></div>
+              <form id="productForm">
+                <fieldset id="productFieldset" disabled>
+                  <legend id="productFormHeading">Submit a product</legend>
+                  <div class="form-grid">
+                    <div class="form-field"><label for="productName">Product name</label><input id="productName" required minlength="2" maxlength="160"></div>
+                    <div class="form-field"><label for="productCategory">Craft category</label><select id="productCategory" required></select></div>
+                    <div class="form-field full" id="productCategoryOtherField" hidden><label for="productCategoryOther">Describe the craft category</label><input id="productCategoryOther" maxlength="120"></div>
+                    <div class="form-field full"><label for="productDescription">Description</label><textarea id="productDescription" rows="3" required minlength="10" maxlength="3000"></textarea></div>
+                    <div class="form-field"><label for="productPrice">Price (optional)</label><input id="productPrice" type="number" min="0" max="9999999999" step="0.01"></div>
+                    <div class="form-field"><label for="productPhoto">Photograph</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP; maximum 5 MB.</small></div>
+                  </div>
+                  <div class="form-actions"><button class="primary-btn" type="submit" id="productSubmitButton">Submit product for review</button><button class="secondary-btn" type="button" id="cancelProductEdit" hidden>Cancel edit</button></div>
+                </fieldset>
+              </form>
+            </section>
           </div>
-          <div class="form-actions"><button class="primary-btn" type="submit">Submit product</button></div>
-        </form>
+        </aside>
       </div>
-    </aside>
-  </div>
-</main>
-<footer><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="language.js"></script>
-<script src="artisans.js"></script>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p>Preserving our past, inspiring our future.</p></div>
+    <nav aria-label="Footer navigation">
+      <a href="districts.html">Historical places</a>
+      <a href="category.html?category=Cultural">Culture & festivals</a>
+      <a href="category.html?category=Traditional">Arts & crafts</a>
+      <a href="artisans.html">Artisan community</a>
+    </nav>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="content-data.js"></script>
+  <script src="language.js"></script>
+  <script src="artisans.js"></script>
 </body>
 </html>
