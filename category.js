@@ -55,14 +55,18 @@ function imageMarkup(item, detail = false) {
     return '<div class="culture-image-fallback" role="img" aria-label="Photograph not yet available"><span>Photograph not yet available</span></div>';
   }
   const alt = item.image_alt || `${item.name} in ${itemRegion(item)}`;
-  if (!detail) {
-    return `<img class="culture-card-image" src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'culture-image-fallback',textContent:'Photograph unavailable'}))">`;
-  }
   const source = safeHttpsUrl(item.image_source || item.source || item.source_url);
   const attribution = item.credit && item.license
     ? `${item.credit} · ${item.license}`
     : "Photograph source attribution";
-  return `<figure class="culture-detail-figure"><img src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'culture-image-fallback',textContent:'Photograph unavailable'}))"><figcaption>${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(attribution)}</a>` : escapeHtml(attribution)}</figcaption></figure>`;
+  const caption = item.image_caption ? `<span>${escapeHtml(item.image_caption)}</span>` : "";
+  const credit = source
+    ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(attribution)}</a>`
+    : escapeHtml(attribution);
+  const img = `<img class="${detail ? "culture-detail-image" : "culture-card-image"}" src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" ${detail ? "" : 'loading="lazy"'} onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'culture-image-fallback',textContent:'Photograph unavailable'}))">`;
+  return detail
+    ? `<figure class="culture-detail-figure">${img}<figcaption>${caption}${caption ? "<br>" : ""}${credit}</figcaption></figure>`
+    : `<figure class="culture-card-figure">${img}${caption || source ? `<figcaption>${caption}${caption ? "<br>" : ""}${credit}</figcaption>` : ""}</figure>`;
 }
 
 function renderEntry(item) {
@@ -72,6 +76,9 @@ function renderEntry(item) {
   const significance = item.significance || "";
   const history = item.history || "";
   const techniques = item.techniques || "";
+  const artisanNote = !isCulture
+    ? item.artisan_note || "No verified artisan profile is currently linked to this entry."
+    : "";
   detailView.innerHTML = `
     <a class="culture-back-link" href="category.html?category=${encodeURIComponent(category)}">← Back to ${escapeHtml(title.textContent)}</a>
     ${imageMarkup(item, true)}
@@ -84,6 +91,7 @@ function renderEntry(item) {
       ${significance ? `<h3>Cultural significance</h3><p>${escapeHtml(significance)}</p>` : ""}
       ${history ? `<h3>History</h3><p>${escapeHtml(history)}</p>` : ""}
       ${techniques ? `<h3>Materials and techniques</h3><p>${escapeHtml(techniques)}</p>` : ""}
+      ${artisanNote ? `<h3>Artisans and makers</h3><p>${escapeHtml(artisanNote)}</p>` : ""}
       ${source ? `<p class="culture-source"><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Read the cited source</a></p>` : '<p class="culture-source">A source has not yet been recorded for this entry.</p>'}
     </div>`;
   listView.hidden = true;
@@ -167,6 +175,36 @@ function mergeLiveCulture(rows) {
   return [...mapped, ...cultureItems.filter(item => !liveNames.has(item.name.toLocaleLowerCase()))];
 }
 
+function mergeLiveCrafts(rows) {
+  const mapped = rows.map(row => {
+    const curated = craftItems.find(item => item.name.toLocaleLowerCase() === String(row.name).toLocaleLowerCase());
+    if (curated) {
+      return {
+        ...curated,
+        district: row.district || curated.district,
+        description: row.description || curated.description,
+        history: row.history || curated.history,
+        techniques: row.techniques || curated.techniques,
+        image: safeHttpsUrl(row.image_url) || curated.image,
+        source: safeHttpsUrl(row.source_url) || curated.source
+      };
+    }
+    return {
+      id: `craft-${row.id}`,
+      name: row.name,
+      name_kn: row.name_kn,
+      district: row.district,
+      description: row.description,
+      history: row.history,
+      techniques: row.techniques,
+      image: safeHttpsUrl(row.image_url),
+      source: safeHttpsUrl(row.source_url)
+    };
+  });
+  const liveNames = new Set(mapped.map(item => item.name.toLocaleLowerCase()));
+  return [...mapped, ...craftItems.filter(item => !liveNames.has(item.name.toLocaleLowerCase()))];
+}
+
 async function loadApprovedCulture() {
   if (!isCulture || window.PORTAL_MODERATION_SCHEMA_READY !== true) return;
   const { data, error } = await supabaseClient
@@ -182,8 +220,23 @@ async function loadApprovedCulture() {
   items = mergeLiveCulture(data || []);
 }
 
+async function loadApprovedCrafts() {
+  if (isCulture || window.PORTAL_MODERATION_SCHEMA_READY !== true) return;
+  const { data, error } = await supabaseClient
+    .from("craft_entries")
+    .select("id,name,name_kn,district,description,history,techniques,image_url,source_url")
+    .eq("status", "approved")
+    .order("name");
+  if (error) {
+    console.error("Approved craft entries could not be loaded:", error);
+    dataWarning = "Live craft entries could not be loaded. Showing the verified reference collection instead.";
+    return;
+  }
+  items = mergeLiveCrafts(data || []);
+}
+
 async function initialize() {
-  await loadApprovedCulture();
+  await Promise.all([loadApprovedCulture(), loadApprovedCrafts()]);
   if (entryId) {
     const entry = items.find(item => String(item.id) === entryId);
     if (entry) {

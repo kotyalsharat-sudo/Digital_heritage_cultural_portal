@@ -11,7 +11,7 @@ function renderCultureCards(items){
   }).join("");
 }
 function renderCraftCards(items){
-  document.getElementById("craftHighlights").innerHTML=items.slice(0,4).map(item=>`<a class="craft-chip" href="category.html?category=Traditional"><span>${escapeHtml(item.district||"Karnataka")}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p></a>`).join("");
+  document.getElementById("craftHighlights").innerHTML=items.slice(0,4).map(item=>`<a class="craft-chip" href="category.html?category=Traditional&entry=${encodeURIComponent(item.id)}"><span>${escapeHtml(item.district||"Karnataka")}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p></a>`).join("");
 }
 function renderDistrictPreview(){
   const media=window.HERITAGE_MEDIA||{};
