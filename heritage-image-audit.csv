@@ -1,66 +1,67 @@
-﻿"record_id","place_name","district","image_url","source","verification_status","manual_review"
-"28","Aghoreshwara Temple, Ikkeri","Shivamogga",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"37","Aihole","Bagalkote",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"19","Amrutesvara Temple, Amruthapura","Chikkamagaluru",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"59","Anantheshwara Temple","Udupi",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"30","Anegundi Historic Village","Koppal",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"3","Badami Cave Temples","Bagalkote","https://wanderon-images.gumlet.io/gallery/new/2025/10/13/1760376272571-cave-temples-badami-karnataka-india.jpg?auto=compress%2Cformat&w=768",,"existing URL - manual review required","yes"
-"34","Bahmani Tombs, Ashtoor","Bidar",,"https://bidar.nic.in/en/adventures/","missing image - manual review required","yes"
-"46","Ballari Fort","Ballari",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"45","Barkur Ancient Town","Udupi",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"36","Belagavi Fort","Belagavi",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"15","Bengaluru Palace","Bengaluru Urban",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"17","Bhoganandishvara Temple","Chikkaballapura",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"51","Bidar Fort","Bidar",,"https://bidar.nic.in/en/adventures/","missing image - manual review required","yes"
-"42","Chamundeshwari Temple, Chamundi Hill","Mysuru",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"29","Chandramouleshwara Temple, Unkal","Dharwad",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"8","Chandravalli Archaeological Site","Chitradurga",,"https://chitradurga.nic.in/en/tourism/","missing image - manual review required","yes"
-"24","Cheluvanarayana Swamy Temple, Melukote","Mandya",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"49","Chennakeshava Temple, Belur","Hassan",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"40","Chennakeshava Temple, Somanathapura","Mysuru",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"68","Chitradurga Fort","Chitradurga",,"https://chitradurga.nic.in/en/tourism/","missing image - manual review required","yes"
-"64","Devanahalli Fort","Bengaluru Rural",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"16","Devarayanadurga Temple Complex","Tumakuru",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"47","Gaurisvara Temple, Yelandur","Chamarajanagar",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"39","Gol Gumbaz","Vijayapura",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"44","Gulbarga Fort","Kalaburagi",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"1","Hampi","Vijayanagara","https://lsiojivuoalpywimdxiy.supabase.co/storage/v1/object/public/heritage-images/hampi.jpg",,"existing URL - manual review required","yes"
-"60","Harihareshwara Temple, Harihar","Davanagere",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"13","Hazara Rama Temple, Hampi","Vijayanagara",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"50","Hoysaleswara Temple, Halebidu","Hassan",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"61","Ibrahim Rauza","Vijayapura",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"55","Kadri Manjunatha Temple","Dakshina Kannada",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"26","Kashi Vishveshwara Temple, Lakkundi","Gadag",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"53","Kengal Anjaneya Temple","Ramanagara",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"9","Kittur Fort and Palace","Belagavi",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"25","Kolaramma Temple","Kolar",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"63","Madhugiri Fort","Tumakuru",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"54","Madhukeshwara Temple, Banavasi","Uttara Kannada",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"62","Madikeri Fort","Kodagu",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"31","Magadi Fort","Ramanagara",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"48","Mahadeva Temple, Itagi","Koppal",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"58","Mirjan Fort","Uttara Kannada",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"7","Mudgal Fort","Raichur",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"2","Mysuru Palace","Mysuru","https://content.r9cdn.net/rimg/dimg/43/2c/fe92dfc3-lm-48454-167a97bd72f.jpg?width=1366&height=768&crop=true",,"existing URL - manual review required","yes"
-"18","Omkareshwara Temple","Kodagu",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"11","Pattadakal Group of Monuments","Bagalkote",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"38","Raichur Fort","Raichur",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"23","Rameshwara Temple, Keladi","Shivamogga",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"56","Sanganakallu Prehistoric Site","Ballari",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"43","Santhebennur Pushkarani","Davanagere",,"https://karnatakatourism.org/department/wp-content/uploads/2022/06/Karnataka-Tourism-Policy-2020-26-v63-final-print.pdf","missing image - manual review required","yes"
-"21","Shahapur Fort","Yadgir",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"14","Shambulingeshwara Temple, Kundgol","Dharwad",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"52","Sharana Basaveshwara Temple","Kalaburagi",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"12","Siddhesvara Temple, Haveri","Haveri",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"41","Someshwara Temple, Kolar","Kolar",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"57","Srirangapatna Fort","Mandya",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"10","Stone Chariot, Hampi","Vijayanagara",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"33","Tarakeshwara Temple, Hangal","Haveri",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"22","Thousand Pillar Jain Basadi, Moodbidri","Dakshina Kannada",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"32","Tipu Sultan Birthplace Memorial, Devanahalli","Bengaluru Rural",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"27","Tipu Sultan’s Summer Palace","Bengaluru Urban",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"66","Tipu’s Palace, Nandi Hills","Chikkaballapura",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"67","Trikuteshwara Temple","Gadag",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
-"20","Veera Narayana Temple, Belavadi","Chikkamagaluru",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"35","Vijayanarayana Temple, Gundlupet","Chamarajanagar",,"https://asi.nic.in/pdf/CPM_List.pdf","missing image - manual review required","yes"
-"65","Yadgir Fort","Yadgir",,"https://karnatakatourism.org/en/destinations/","missing image - manual review required","yes"
+﻿record_id,place_name,district,image_url,source,verification_status,manual_review
+28,"Aghoreshwara Temple, Ikkeri",Shivamogga,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Aghoreshwara_Temple_04092016.jpg/960px-Aghoreshwara_Temple_04092016.jpg,https://commons.wikimedia.org/wiki/File:Aghoreshwara_Temple_04092016.jpg,HTTP 200; matching filename; provisional,yes
+37,Aihole,Bagalkote,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+19,"Amrutesvara Temple, Amruthapura",Chikkamagaluru,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/A_view_of_the_Amrutesvara_Temple_at_Amruthapura.jpg/960px-A_view_of_the_Amrutesvara_Temple_at_Amruthapura.jpg,https://commons.wikimedia.org/wiki/File:A_view_of_the_Amrutesvara_Temple_at_Amruthapura.jpg,HTTP 200; matching filename; provisional,yes
+district:Ramanagara,Ramadevara Betta district photograph,Ramanagara,https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Ramanagara_.jpg/960px-Ramanagara_.jpg,https://commons.wikimedia.org/wiki/File:Ramanagara_.jpg,HTTP 200; Commons description identifies Ramadevara Betta; district-card-only; provisional,yes
+59,Anantheshwara Temple,Udupi,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Shri_Ananteshwara_temple%2C_Udupi.jpg/960px-Shri_Ananteshwara_temple%2C_Udupi.jpg,"https://commons.wikimedia.org/wiki/File:Shri_Ananteshwara_temple,_Udupi.jpg",HTTP 200; matching location; provisional,yes
+30,Anegundi Historic Village,Koppal,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+3,Badami Cave Temples,Bagalkote,https://wanderon-images.gumlet.io/gallery/new/2025/10/13/1760376272571-cave-temples-badami-karnataka-india.jpg?auto=compress%2Cformat&w=768,,existing URL - manual review required,yes
+34,"Bahmani Tombs, Ashtoor",Bidar,,https://bidar.nic.in/en/adventures/,missing image - manual review required,yes
+46,Ballari Fort,Ballari,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Ballari-Fort-01.JPG/960px-Ballari-Fort-01.JPG,https://commons.wikimedia.org/wiki/File:Ballari-Fort-01.JPG,HTTP 200; matching filename; provisional,yes
+45,Barkur Ancient Town,Udupi,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+36,Belagavi Fort,Belagavi,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+15,Bengaluru Palace,Bengaluru Urban,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/BANGALORE_PALACE.jpg/960px-BANGALORE_PALACE.jpg,https://commons.wikimedia.org/wiki/File:BANGALORE_PALACE.jpg,HTTP 200; matching filename; provisional,yes
+17,Bhoganandishvara Temple,Chikkaballapura,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Arunachaleshswara_Shrine_-_Bhoga_Nandeeshwara_Temple.jpg/960px-Arunachaleshswara_Shrine_-_Bhoga_Nandeeshwara_Temple.jpg,https://commons.wikimedia.org/wiki/File:Arunachaleshswara_Shrine_-_Bhoga_Nandeeshwara_Temple.jpg,HTTP 200; matching place; provisional,yes
+51,Bidar Fort,Bidar,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Bidar_Fort-Bidar-Karnataka-PhotoSix.jpg/960px-Bidar_Fort-Bidar-Karnataka-PhotoSix.jpg,https://commons.wikimedia.org/wiki/File:Bidar_Fort-Bidar-Karnataka-PhotoSix.jpg,HTTP 200; matching filename; provisional,yes
+42,"Chamundeshwari Temple, Chamundi Hill",Mysuru,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+29,"Chandramouleshwara Temple, Unkal",Dharwad,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Chandramouleshwara_temple_Unkal_2.JPG/960px-Chandramouleshwara_temple_Unkal_2.JPG,https://commons.wikimedia.org/wiki/File:Chandramouleshwara_temple_Unkal_2.JPG,HTTP 200; matching filename; provisional,yes
+8,Chandravalli Archaeological Site,Chitradurga,,https://chitradurga.nic.in/en/tourism/,missing image - manual review required,yes
+24,"Cheluvanarayana Swamy Temple, Melukote",Mandya,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+49,"Chennakeshava Temple, Belur",Hassan,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Chennakeshava_Temple_at_Belur.jpg/960px-Chennakeshava_Temple_at_Belur.jpg,https://commons.wikimedia.org/wiki/File:Chennakeshava_Temple_at_Belur.jpg,HTTP 200; matching filename; provisional,yes
+40,"Chennakeshava Temple, Somanathapura",Mysuru,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+68,Chitradurga Fort,Chitradurga,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg/960px-1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg,https://commons.wikimedia.org/wiki/File:1_of_7_concentric_walled_layers_of_Chitradurga_fort.jpg,HTTP 200; matching filename; provisional,yes
+64,Devanahalli Fort,Bengaluru Rural,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Devanahalli_Fort.jpg/960px-Devanahalli_Fort.jpg,https://commons.wikimedia.org/wiki/File:Devanahalli_Fort.jpg,HTTP 200; matching filename; provisional,yes
+16,Devarayanadurga Temple Complex,Tumakuru,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+47,"Gaurisvara Temple, Yelandur",Chamarajanagar,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Kannada_inscription_%2817th_century%29_at_Gaurishvara_temple_at_Yelandur.jpg/960px-Kannada_inscription_%2817th_century%29_at_Gaurishvara_temple_at_Yelandur.jpg,https://commons.wikimedia.org/wiki/File:Kannada_inscription_(17th_century)_at_Gaurishvara_temple_at_Yelandur.jpg,HTTP 200; site inscription detail; provisional,yes
+39,Gol Gumbaz,Vijayapura,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Gol_Gumbaz%2C_Bijapur%2C_Karnataka%2C_India.JPG/960px-Gol_Gumbaz%2C_Bijapur%2C_Karnataka%2C_India.JPG,"https://commons.wikimedia.org/wiki/File:Gol_Gumbaz,_Bijapur,_Karnataka,_India.JPG",HTTP 200; matching filename; provisional,yes
+44,Gulbarga Fort,Kalaburagi,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fort_of_Gulbarga.JPG/960px-Fort_of_Gulbarga.JPG,https://commons.wikimedia.org/wiki/File:Fort_of_Gulbarga.JPG,HTTP 200; matching filename; provisional,yes
+1,Hampi,Vijayanagara,https://lsiojivuoalpywimdxiy.supabase.co/storage/v1/object/public/heritage-images/hampi.jpg,,existing URL - manual review required,yes
+60,"Harihareshwara Temple, Harihar",Davanagere,https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Ceiling_relief_in_outer_mantapa_in_the_Harihareshwara_temple_at_Harihar.JPG/960px-Ceiling_relief_in_outer_mantapa_in_the_Harihareshwara_temple_at_Harihar.JPG,https://commons.wikimedia.org/wiki/File:Ceiling_relief_in_outer_mantapa_in_the_Harihareshwara_temple_at_Harihar.JPG,HTTP 200; temple interior detail; provisional,yes
+13,"Hazara Rama Temple, Hampi",Vijayanagara,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+50,"Hoysaleswara Temple, Halebidu",Hassan,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+61,Ibrahim Rauza,Vijayapura,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+55,Kadri Manjunatha Temple,Dakshina Kannada,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+26,"Kashi Vishveshwara Temple, Lakkundi",Gadag,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/11th_century_Hindu_temple_stambha%2C_Kasivisvesvara%2C_Lakkundi%2C_Karnataka.jpg/960px-11th_century_Hindu_temple_stambha%2C_Kasivisvesvara%2C_Lakkundi%2C_Karnataka.jpg,"https://commons.wikimedia.org/wiki/File:11th_century_Hindu_temple_stambha,_Kasivisvesvara,_Lakkundi,_Karnataka.jpg",HTTP 200; temple pillar detail; provisional,yes
+53,Kengal Anjaneya Temple,Ramanagara,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+9,Kittur Fort and Palace,Belagavi,https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Kittur_01.jpg/960px-Kittur_01.jpg,https://commons.wikimedia.org/wiki/File:Kittur_01.jpg,HTTP 200; matching filename; provisional,yes
+25,Kolaramma Temple,Kolar,https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Close_up_view_of_open_entrance_mantapa_in_the_Kolaramma_Temple_at_Kolar.jpg/960px-Close_up_view_of_open_entrance_mantapa_in_the_Kolaramma_Temple_at_Kolar.jpg,https://commons.wikimedia.org/wiki/File:Close_up_view_of_open_entrance_mantapa_in_the_Kolaramma_Temple_at_Kolar.jpg,HTTP 200; matching filename; provisional,yes
+63,Madhugiri Fort,Tumakuru,https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Madhugiri_Hill_Fort.jpg/960px-Madhugiri_Hill_Fort.jpg,https://commons.wikimedia.org/wiki/File:Madhugiri_Hill_Fort.jpg,HTTP 200; matching location; provisional,yes
+54,"Madhukeshwara Temple, Banavasi",Uttara Kannada,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+62,Madikeri Fort,Kodagu,https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Madikeri_Fort_%2813%29.jpg/960px-Madikeri_Fort_%2813%29.jpg,https://commons.wikimedia.org/wiki/File:Madikeri_Fort_(13).jpg,HTTP 200; matching filename; provisional,yes
+31,Magadi Fort,Ramanagara,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+48,"Mahadeva Temple, Itagi",Koppal,https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Close_up_of_tiered_sikhara_with_kirtimukha_decoration_in_the_Mahadeva_temple_at_Itagi.jpg/960px-Close_up_of_tiered_sikhara_with_kirtimukha_decoration_in_the_Mahadeva_temple_at_Itagi.jpg,https://commons.wikimedia.org/wiki/File:Close_up_of_tiered_sikhara_with_kirtimukha_decoration_in_the_Mahadeva_temple_at_Itagi.jpg,HTTP 200; matching filename; provisional,yes
+58,Mirjan Fort,Uttara Kannada,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/MIRJAN_FORT_01.jpg/960px-MIRJAN_FORT_01.jpg,https://commons.wikimedia.org/wiki/File:MIRJAN_FORT_01.jpg,HTTP 200; matching filename; provisional,yes
+7,Mudgal Fort,Raichur,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+2,Mysuru Palace,Mysuru,https://content.r9cdn.net/rimg/dimg/43/2c/fe92dfc3-lm-48454-167a97bd72f.jpg?width=1366&height=768&crop=true,,existing URL - manual review required,yes
+18,Omkareshwara Temple,Kodagu,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+11,Pattadakal Group of Monuments,Bagalkote,https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/7th_-_9th_century_Hindu_and_Jain_temples%2C_Pattadakal_monuments_Karnataka_7.jpg/960px-7th_-_9th_century_Hindu_and_Jain_temples%2C_Pattadakal_monuments_Karnataka_7.jpg,"https://commons.wikimedia.org/wiki/File:7th_-_9th_century_Hindu_and_Jain_temples,_Pattadakal_monuments_Karnataka_7.jpg",HTTP 200; matching filename; provisional,yes
+38,Raichur Fort,Raichur,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/A_tower_on_the_southern_wall_of_Raichur_fort.jpg/960px-A_tower_on_the_southern_wall_of_Raichur_fort.jpg,https://commons.wikimedia.org/wiki/File:A_tower_on_the_southern_wall_of_Raichur_fort.jpg,HTTP 200; matching filename; provisional,yes
+23,"Rameshwara Temple, Keladi",Shivamogga,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+56,Sanganakallu Prehistoric Site,Ballari,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+43,Santhebennur Pushkarani,Davanagere,,https://karnatakatourism.org/department/wp-content/uploads/2022/06/Karnataka-Tourism-Policy-2020-26-v63-final-print.pdf,missing image - manual review required,yes
+21,Shahapur Fort,Yadgir,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+14,"Shambulingeshwara Temple, Kundgol",Dharwad,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+52,Sharana Basaveshwara Temple,Kalaburagi,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+12,"Siddhesvara Temple, Haveri",Haveri,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+41,"Someshwara Temple, Kolar",Kolar,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+57,Srirangapatna Fort,Mandya,https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Srirangapatna_Fort_wall_in_Srirangapatnam_01.jpg/960px-Srirangapatna_Fort_wall_in_Srirangapatnam_01.jpg,https://commons.wikimedia.org/wiki/File:Srirangapatna_Fort_wall_in_Srirangapatnam_01.jpg,HTTP 200; matching filename; provisional,yes
+10,"Stone Chariot, Hampi",Vijayanagara,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+33,"Tarakeshwara Temple, Hangal",Haveri,https://upload.wikimedia.org/wikipedia/commons/9/94/Hangal_Tarakeshwara_entrance_to_Garbhagudi.jpg,https://commons.wikimedia.org/wiki/File:Hangal_Tarakeshwara_entrance_to_Garbhagudi.jpg,HTTP 200; matching filename; provisional,yes
+22,"Thousand Pillar Jain Basadi, Moodbidri",Dakshina Kannada,https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Savira_Kambada_Basadi%2C_the_1%2C000-pillared_Jain_temple_at_Moodabidri_%2815%29.jpg/960px-Savira_Kambada_Basadi%2C_the_1%2C000-pillared_Jain_temple_at_Moodabidri_%2815%29.jpg,"https://commons.wikimedia.org/wiki/File:Savira_Kambada_Basadi,_the_1,000-pillared_Jain_temple_at_Moodabidri_(15).jpg",HTTP 200; matching filename; provisional,yes
+32,"Tipu Sultan Birthplace Memorial, Devanahalli",Bengaluru Rural,,https://asi.nic.in/pdf/CPM_List.pdf,missing image - manual review required,yes
+27,Tipu Sultan’s Summer Palace,Bengaluru Urban,,https://asi.nic.in/pdf/CPM_List.pdf,missing image - manual review required,yes
+66,"Tipu’s Palace, Nandi Hills",Chikkaballapura,,https://asi.nic.in/pdf/CPM_List.pdf,missing image - manual review required,yes
+67,Trikuteshwara Temple,Gadag,,https://karnatakatourism.org/en/destinations/,missing image - manual review required,yes
+20,"Veera Narayana Temple, Belavadi",Chikkamagaluru,,https://asi.nic.in/pdf/CPM_List.pdf,missing image - manual review required,yes
+35,"Vijayanarayana Temple, Gundlupet",Chamarajanagar,,https://asi.nic.in/pdf/CPM_List.pdf,missing image - manual review required,yes
+65,Yadgir Fort,Yadgir,https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/960px-Yadgir_Fort.png,https://commons.wikimedia.org/wiki/File:Yadgir_Fort.png,HTTP 200; matching filename; provisional,yes

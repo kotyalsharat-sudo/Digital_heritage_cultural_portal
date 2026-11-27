@@ -1,52 +1,8 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heritage Details | Karnataka</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        .detail-page {
-            max-width: 900px;
-            margin: 50px auto;
-            padding: 24px;
-        }
-        .detail-image {
-            width: 100%;
-            max-height: 460px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin: 20px 0;
-        }
-        .detail-description {
-            margin: 20px 0;
-            color: #746c64;
-            font-size: 17px;
-        }
-        .back-link {
-            color: #713d2b;
-            text-decoration: none;
-        }
-        #detailStatus {
-            margin-top: 25px;
-        }
-    </style>
-</head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heritage place | Heritage Karnataka</title><link rel="stylesheet" href="style.css"></head>
 <body>
-    <header class="navbar">
-        <a href="index.html" class="logo">Heritage<span> Karnataka</span></a>
-        <a href="index.html" class="back-link">← Back to Home</a>
-    </header>
-
-    <main class="detail-page">
-        <p class="eyebrow">DISCOVER KARNATAKA</p>
-        <div id="detailStatus">Loading heritage details...</div>
-        <div id="detailContent"></div>
-    </main>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script src="details.js"></script>
-</body>
-</html>
+<header class="navbar site-header"><a href="index.html" class="logo">Heritage<span> Karnataka</span></a><nav aria-label="Primary navigation"><a href="index.html" data-i18n="nav.home">Home</a><a href="districts.html" data-i18n="nav.places">Places</a><a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a><a href="category.html?category=Traditional" data-i18n="nav.arts">Crafts</a><a href="artisans.html" data-i18n="nav.artisans">Artisans</a></nav><button id="languageBtn" class="language-btn" type="button">ಕನ್ನಡ</button></header>
+<main class="detail-page"><p id="detailStatus" class="status-message" role="status">Loading heritage details…</p><div id="detailContent"></div></main>
+<footer class="site-footer"><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="heritage-media.js"></script><script src="language.js"></script><script src="details.js"></script></body></html>
