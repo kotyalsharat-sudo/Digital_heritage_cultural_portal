@@ -4,33 +4,48 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Heritage Karnataka | Digital Heritage Portal</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header class="navbar">
   <a href="index.html" class="logo">Heritage<span> Karnataka</span></a>
-  <nav><a href="index.html">Home</a><a href="#explore">Explore Heritage</a><a href="districts.html">Historical Places</a><a href="category.html?category=Cultural">Culture & Festivals</a><a href="category.html?category=Traditional">Arts & Crafts</a><a href="artisans.html">Artisans</a></nav>
-  <button id="languageBtn" class="language-btn">ಕನ್ನಡ</button>
+  <nav aria-label="Primary navigation">
+    <a href="index.html" data-i18n="nav.home">Home</a>
+    <a href="#explore" data-i18n="nav.explore">Explore Heritage</a>
+    <a href="districts.html" data-i18n="nav.places">Historical Places</a>
+    <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture & Festivals</a>
+    <a href="category.html?category=Traditional" data-i18n="nav.arts">Arts & Crafts</a>
+    <a href="artisans.html" data-i18n="nav.artisans">Artisans</a>
+  </nav>
+  <button id="languageBtn" class="language-btn" type="button" aria-label="Switch language">ಕನ್ನಡ</button>
 </header>
 <main>
   <section class="hero" id="home"><div class="hero-content">
-    <p class="eyebrow" data-en="DISCOVER THE HERITAGE OF KARNATAKA" data-kn="ಕರ್ನಾಟಕದ ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ">DISCOVER THE HERITAGE OF KARNATAKA</p>
-    <h1 data-en="Every Place Has a Story" data-kn="ಪ್ರತಿಯೊಂದು ಸ್ಥಳಕ್ಕೂ ಒಂದು ಕಥೆಯಿದೆ">Every Place Has a Story</h1>
-    <p class="hero-description" data-en="Explore Karnataka's historical places, vibrant culture, festivals, traditional arts and talented artisans." data-kn="ಕರ್ನಾಟಕದ ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು, ಸಂಸ್ಕೃತಿ, ಹಬ್ಬಗಳು, ಸಾಂಪ್ರದಾಯಿಕ ಕಲೆಗಳು ಮತ್ತು ಕುಶಲಕರ್ಮಿಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.">Explore Karnataka's historical places, vibrant culture, festivals, traditional arts and talented artisans.</p>
-    <a href="#explore" class="primary-btn" data-en="Explore Heritage ↓" data-kn="ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ ↓">Explore Heritage ↓</a>
+    <p class="eyebrow" data-i18n="home.eyebrow">DISCOVER THE HERITAGE OF KARNATAKA</p>
+    <h1 data-i18n="home.title">Every Place Has a Story</h1>
+    <p class="hero-description" data-i18n="home.description">Explore Karnataka's historical places, vibrant culture, festivals, traditional arts and talented artisans.</p>
+    <a href="#explore" class="primary-btn" data-i18n="home.cta">Explore Heritage ↓</a>
   </div></section>
+  <section class="stats-strip" aria-label="Karnataka heritage highlights">
+    <div><strong id="districtStat">31</strong><span data-i18n="stats.districts">Districts</span></div>
+    <div><strong id="placeStat">68</strong><span data-i18n="stats.places">Approved heritage places</span></div>
+    <div><strong id="cultureStat">—</strong><span data-i18n="stats.culture">Culture & crafts</span></div>
+  </section>
   <section class="category-section" id="explore">
-    <div class="section-heading"><p class="eyebrow">EXPLORE KARNATAKA</p><h2 data-en="Explore Our Heritage" data-kn="ನಮ್ಮ ಪರಂಪರೆಯನ್ನು ಅನ್ವೇಷಿಸಿ">Explore Our Heritage</h2><p data-en="Choose a category to discover the stories, places and people that make Karnataka unique." data-kn="ಕರ್ನಾಟಕದ ವೈಶಿಷ್ಟ್ಯವನ್ನು ತೋರಿಸುವ ಸ್ಥಳಗಳು, ಕಥೆಗಳು ಮತ್ತು ಜನರನ್ನು ತಿಳಿಯಲು ವಿಭಾಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.">Choose a category to discover the stories, places and people that make Karnataka unique.</p></div>
+    <div class="section-heading"><p class="eyebrow" data-i18n="home.exploreEyebrow">EXPLORE KARNATAKA</p><h2 data-i18n="home.exploreTitle">Explore Our Heritage</h2><p data-i18n="home.exploreDescription">Choose a category to discover the stories, places and people that make Karnataka unique.</p></div>
     <div class="category-grid">
-      <a class="category-card" href="districts.html"><img src="h_c_pride.png" alt="Karnataka historical architecture"><div class="category-card-content"><span class="card-tag">01 · EXPLORE BY DISTRICT</span><h3 data-en="Historical Places" data-kn="ಐತಿಹಾಸಿಕ ಸ್ಥಳಗಳು">Historical Places</h3><p data-en="Explore forts, temples, palaces, monuments and archaeological sites across all 31 districts." data-kn="ಎಲ್ಲಾ 31 ಜಿಲ್ಲೆಗಳ ಕೋಟೆಗಳು, ದೇವಾಲಯಗಳು, ಅರಮನೆಗಳು ಮತ್ತು ಪುರಾತತ್ವ ಸ್ಥಳಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.">Explore forts, temples, palaces, monuments and archaeological sites across all 31 districts.</p><span class="text-link">Explore districts →</span></div></a>
-      <a class="category-card" href="category.html?category=Cultural"><img src="h_c_pride.png" alt="Karnataka cultural heritage"><div class="category-card-content"><span class="card-tag">02 · CULTURAL IDENTITY</span><h3 data-en="Culture & Festivals" data-kn="ಸಂಸ್ಕೃತಿ ಮತ್ತು ಹಬ್ಬಗಳು">Culture & Festivals</h3><p data-en="Discover regional festivals, folk performances, music, dance and cultural celebrations." data-kn="ಪ್ರಾದೇಶಿಕ ಹಬ್ಬಗಳು, ಜನಪದ ಪ್ರದರ್ಶನಗಳು, ಸಂಗೀತ, ನೃತ್ಯ ಮತ್ತು ಸಾಂಸ್ಕೃತಿಕ ಆಚರಣೆಗಳನ್ನು ತಿಳಿಯಿರಿ.">Discover regional festivals, folk performances, music, dance and cultural celebrations.</p><span class="text-link">Explore culture →</span></div></a>
-      <a class="category-card" href="category.html?category=Traditional"><img src="h_c_pride.png" alt="Traditional crafts of Karnataka"><div class="category-card-content"><span class="card-tag">03 · LIVING TRADITIONS</span><h3 data-en="Traditional Arts & Crafts" data-kn="ಸಾಂಪ್ರದಾಯಿಕ ಕಲೆ ಮತ್ತು ಕರಕುಶಲ">Traditional Arts & Crafts</h3><p data-en="Learn about handloom, wood carving, metal craft, pottery and traditional skills." data-kn="ಕೈಮಗ್ಗ, ಮರದ ಕೆತ್ತನೆ, ಲೋಹದ ಕಲೆ, ಮಣ್ಣಿನ ಪಾತ್ರೆಗಳು ಮತ್ತು ಸಾಂಪ್ರದಾಯಿಕ ಕೌಶಲ್ಯಗಳನ್ನು ತಿಳಿಯಿರಿ.">Learn about handloom, wood carving, metal craft, pottery and traditional skills.</p><span class="text-link">Explore traditions →</span></div></a>
-      <a class="category-card" href="artisans.html"><img src="h_c_pride.png" alt="Artisan craft heritage"><div class="category-card-content"><span class="card-tag">04 · PEOPLE & CRAFT</span><h3 data-en="Artisans" data-kn="ಕುಶಲಕರ್ಮಿಗಳು">Artisans</h3><p data-en="Meet traditional makers and discover their work, stories and photographs." data-kn="ಸಾಂಪ್ರದಾಯಿಕ ಕಲಾವಿದರನ್ನು ಮತ್ತು ಅವರ ಕೆಲಸ, ಕಥೆಗಳು ಹಾಗೂ ಛಾಯಾಚಿತ್ರಗಳನ್ನು ಪರಿಚಯಿಸಿಕೊಳ್ಳಿ.">Meet traditional makers and discover their work, stories and photographs.</p><span class="text-link">Discover artisans →</span></div></a>
+      <a class="category-card" href="districts.html"><img src="h_c_pride.png" alt="Karnataka historical architecture"><div class="category-card-content"><span class="card-tag">01 · EXPLORE BY DISTRICT</span><h3 data-i18n="nav.places">Historical Places</h3><p data-i18n="cards.places">Explore forts, temples, palaces, monuments and archaeological sites across all 31 districts.</p><span class="text-link" data-i18n="cards.placesLink">Explore districts →</span></div></a>
+      <a class="category-card" href="category.html?category=Cultural"><img src="h_c_pride.png" alt="Karnataka cultural heritage"><div class="category-card-content"><span class="card-tag">02 · CULTURAL IDENTITY</span><h3 data-i18n="nav.culture">Culture & Festivals</h3><p data-i18n="cards.culture">Discover regional festivals, folk performances, music, dance and cultural celebrations.</p><span class="text-link" data-i18n="cards.cultureLink">Explore culture →</span></div></a>
+      <a class="category-card" href="category.html?category=Traditional"><img src="h_c_pride.png" alt="Traditional crafts of Karnataka"><div class="category-card-content"><span class="card-tag">03 · LIVING TRADITIONS</span><h3 data-i18n="nav.arts">Traditional Arts & Crafts</h3><p data-i18n="cards.arts">Learn about handloom, wood carving, metal craft, pottery and traditional skills.</p><span class="text-link" data-i18n="cards.artsLink">Explore traditions →</span></div></a>
+      <a class="category-card" href="artisans.html"><img src="h_c_pride.png" alt="Artisan craft heritage"><div class="category-card-content"><span class="card-tag">04 · PEOPLE & CRAFT</span><h3 data-i18n="nav.artisans">Artisans</h3><p data-i18n="cards.artisans">Meet traditional makers and discover their work, stories and photographs.</p><span class="text-link" data-i18n="cards.artisansLink">Discover artisans →</span></div></a>
     </div>
   </section>
 </main>
-<footer><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p><p>Preserving our past, inspiring our future.</p></footer>
-<script>
-let lang='en'; const btn=document.getElementById('languageBtn');
-btn.addEventListener('click',()=>{lang=lang==='en'?'kn':'en';document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-kn]').forEach(el=>el.textContent=el.dataset[lang]);btn.textContent=lang==='en'?'ಕನ್ನಡ':'English';});
-</script>
+<footer><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p><p data-i18n="footer.tagline">Preserving our past, inspiring our future.</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="language.js"></script>
+<script src="home.js"></script>
 </body></html>

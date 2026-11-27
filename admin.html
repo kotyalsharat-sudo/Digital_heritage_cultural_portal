@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin | Heritage Karnataka</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="navbar"><a href="index.html" class="logo">Heritage<span> Karnataka</span></a><nav><a href="index.html">Public site</a></nav></header>
+<main id="adminLogin" class="inner-page">
+  <div class="section-heading"><p class="eyebrow">AUTHORIZED ACCESS</p><h1>Administrator sign in</h1></div>
+  <form id="adminAuthForm" class="auth-panel" style="max-width420px;margin:auto">
+    <div class="form-field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" required></div>
+    <div class="form-field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" required></div>
+    <div class="form-actions"><button class="primary-btn" type="submit">Sign in</button></div><div id="adminAuthStatus" class="status-message" hidden></div>
+  </form>
+</main>
+<main id="adminShell" class="admin-shell" hidden>
+  <aside class="admin-sidebar"><button class="active" data-view="overview">Overview</button><button data-view="profiles">Artisan profiles</button><button data-view="products">Products</button><button data-view="heritage">Heritage places</button><button data-view="culture">Culture & crafts</button><button id="adminSignOut">Sign out</button></aside>
+  <section class="admin-main"><h1 id="adminTitle">Overview</h1><div id="adminContent"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
