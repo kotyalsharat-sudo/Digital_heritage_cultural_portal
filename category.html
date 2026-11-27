@@ -4,48 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#163b2b">
-  <title>Culture & Festivals | Heritage Karnataka</title>
+  <title data-i18n="category.titleTag">Culture & Festivals | Heritage Karnataka</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">Heritage <span>Karnataka</span></a>
-    <nav aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="districts.html">Places</a>
-      <a href="category.html?category=Cultural">Culture</a>
-      <a href="category.html?category=Traditional">Crafts</a>
-      <a href="artisans.html">Artisans</a>
+    <nav aria-label="Primary navigation" data-i18n-aria-label="nav.primary">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="districts.html" data-i18n="nav.places">Places</a>
+      <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a>
+      <a href="category.html?category=Traditional" data-i18n="nav.arts">Crafts</a>
+      <a href="artisans.html" data-i18n="nav.artisans">Artisans</a>
     </nav>
-    <button class="language-switch" type="button" aria-label="Switch to Kannada">ಕನ್ನಡ</button>
+    <button id="languageBtn" class="language-switch" type="button" data-i18n-aria-label="button.switch">ಕನ್ನಡ</button>
   </header>
 
   <main class="category-page">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="index.html">Home</a><span aria-hidden="true"> / </span>
-      <span id="categoryBreadcrumb">Culture & Festivals</span>
+    <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="nav.breadcrumb">
+      <a href="index.html" data-i18n="nav.home">Home</a><span aria-hidden="true"> / </span>
+      <span id="categoryBreadcrumb" data-i18n="category.breadcrumb">Culture & Festivals</span>
     </nav>
 
     <section class="category-hero">
-      <p class="eyebrow">KARNATAKA'S LIVING HERITAGE</p>
-      <h1 id="categoryTitle">Culture & Festivals</h1>
-      <p id="categoryIntro">Discover festivals, folk performances, music, dance and cultural practices across Karnataka.</p>
+      <p class="eyebrow" data-i18n="category.eyebrow">KARNATAKA'S LIVING HERITAGE</p>
+      <h1 id="categoryTitle" data-i18n="category.culture">Culture & Festivals</h1>
+      <p id="categoryIntro" data-i18n="category.cultureIntro">Discover festivals, folk performances, music, dance and cultural practices across Karnataka.</p>
     </section>
 
     <section id="categoryListView" aria-labelledby="categoryTitle">
       <div class="filter-bar category-filters">
         <label>
-          <span>Search traditions</span>
-          <input id="categorySearch" type="search" placeholder="Search names, regions or traditions">
+          <span data-i18n="category.searchLabel">Search traditions</span>
+          <input id="categorySearch" type="search" placeholder="Search names, regions or traditions" data-i18n-placeholder="category.search">
         </label>
         <label>
-          <span>Tradition type</span>
-          <select id="categoryType"><option value="">All types</option></select>
+          <span data-i18n="category.type">Tradition type</span>
+          <select id="categoryType"><option value="" data-i18n="category.allTypes">All types</option></select>
         </label>
         <label>
-          <span>Region</span>
-          <select id="categoryRegion"><option value="">All regions</option></select>
+          <span data-i18n="category.region">Region</span>
+          <select id="categoryRegion"><option value="" data-i18n="category.allRegions">All regions</option></select>
         </label>
       </div>
       <p id="categoryStatus" class="category-status" role="status" hidden></p>
@@ -56,19 +56,19 @@
   </main>
 
   <footer class="site-footer">
-    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p>Preserving our past, inspiring our future.</p></div>
-    <nav aria-label="Footer navigation">
-      <a href="districts.html">Historical places</a>
-      <a href="category.html?category=Cultural">Culture & festivals</a>
-      <a href="category.html?category=Traditional">Arts & crafts</a>
-      <a href="artisans.html">Artisan community</a>
+    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p data-i18n="footer.tagline">Preserving our past, inspiring our future.</p></div>
+    <nav aria-label="Footer navigation" data-i18n-aria-label="nav.footer">
+      <a href="districts.html" data-i18n="footer.places">Historical places</a>
+      <a href="category.html?category=Cultural" data-i18n="footer.culture">Culture & festivals</a>
+      <a href="category.html?category=Traditional" data-i18n="footer.arts">Arts & crafts</a>
+      <a href="artisans.html" data-i18n="footer.artisans">Artisan community</a>
     </nav>
-    <small>Photographs are credited to their creators and linked to source and licence details.</small>
+    <small data-i18n="footer.photoCredit">Photographs are credited to their creators and linked to source and licence details.</small>
   </footer>
 
   <script src="supabase-config.js"></script>
   <script src="content-data.js"></script>
-  <script src="category.js"></script>
   <script src="language.js"></script>
+  <script src="category.js"></script>
 </body>
 </html>

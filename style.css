@@ -18,7 +18,7 @@ html {
 }
 
 body {
-    font-family: "Noto Sans Kannada", Arial, sans-serif;
+    font-family: "Noto Sans Kannada", "Nirmala UI", Arial, sans-serif;
     background: var(--cream);
     color: var(--dark);
     line-height: 1.6;

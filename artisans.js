@@ -1,6 +1,8 @@
 const DISTRICTS = ["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapura","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"];
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+const language = window.HeritageLanguage;
+const t = (key, values) => language.translate(key, values);
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
@@ -35,7 +37,7 @@ function showSubmissionStatus(message, type = "") {
 
 function fillSelect(select, options, placeholder) {
   select.replaceChildren(new Option(placeholder, ""));
-  options.forEach(value => select.add(new Option(value, value)));
+  options.forEach(option => select.add(new Option(option.label, option.value)));
 }
 
 function craftNames() {
@@ -43,12 +45,27 @@ function craftNames() {
 }
 
 function initializeSelects() {
-  fillSelect(districtFilter, DISTRICTS, "All districts");
-  fillSelect(profileDistrict, DISTRICTS, "Select district");
-  fillSelect(profileCraft, craftNames(), "Select a craft");
-  profileCraft.add(new Option("Other Karnataka traditional craft", "__other__"));
-  fillSelect(productCategory, craftNames(), "Select a craft category");
-  productCategory.add(new Option("Other Karnataka traditional craft", "__other__"));
+  const districtOptions = DISTRICTS.map(value => ({ value, label: language.district(value) }));
+  const crafts = (window.PORTAL_CRAFTS || []).map(item => ({
+    value: item.name,
+    label: language.pick(item.name, item.name_kn)
+  }));
+  fillSelect(districtFilter, districtOptions, t("artisan.allDistricts"));
+  fillSelect(profileDistrict, districtOptions, t("artisan.selectDistrict"));
+  fillSelect(profileCraft, crafts, t("artisan.selectCraft"));
+  profileCraft.add(new Option(t("artisan.otherCraft"), "__other__"));
+  fillSelect(productCategory, crafts, t("artisan.selectCategory"));
+  productCategory.add(new Option(t("artisan.otherCraft"), "__other__"));
+}
+
+function refreshSelectLabels() {
+  const values = [districtFilter.value, profileDistrict.value, profileCraft.value, productCategory.value];
+  initializeSelects();
+  [districtFilter, profileDistrict, profileCraft, productCategory].forEach((select, index) => {
+    select.value = values[index];
+  });
+  updateCustomCraft(profileCraft, profileCraftOtherField, document.getElementById("profileCraftOther"));
+  updateCustomCraft(productCategory, productCategoryOtherField, document.getElementById("productCategoryOther"));
 }
 
 function selectedCraft(select, otherInput) {
@@ -66,8 +83,8 @@ function setProductEligibility() {
   const approved = currentProfile?.status === "approved";
   productFieldset.disabled = !approved;
   document.getElementById("productRequirement").textContent = approved
-    ? "Product submissions are reviewed before they appear publicly. Editing a product sends it back to pending review."
-    : "Products can be submitted after your artisan profile is approved.";
+    ? t("artisan.productRuleApproved")
+    : t("artisan.productRule");
   if (!approved) resetProductForm();
 }
 
@@ -82,9 +99,9 @@ async function signedImageUrl(path) {
 }
 
 function statusLabel(status) {
-  if (status === "approved") return "Approved · publicly visible";
-  if (status === "rejected") return "Needs changes · edit and resubmit";
-  return "Pending review";
+  if (status === "approved") return t("artisan.statusApproved");
+  if (status === "rejected") return t("artisan.statusRejected");
+  return t("artisan.statusPending");
 }
 
 async function renderProfiles() {
@@ -94,15 +111,15 @@ async function renderProfiles() {
     && (!query || `${profile.name} ${profile.craft} ${profile.description}`.toLocaleLowerCase().includes(query)));
   const grid = document.getElementById("artisanGrid");
   if (!filtered.length) {
-    grid.innerHTML = '<p class="empty-message">No approved artisans match this search.</p>';
+    grid.innerHTML = `<p class="empty-message">${escapeHtml(t("artisan.noMatches"))}</p>`;
     return;
   }
   const cards = await Promise.all(filtered.map(async profile => {
     const image = await signedImageUrl(profile.image_path);
     return `<article class="artisan-card">${image
-      ? `<img src="${escapeHtml(image)}" alt="Profile photograph of ${escapeHtml(profile.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'artisan-image-fallback',textContent:'Photograph unavailable'}))">`
-      : '<div class="artisan-image-fallback" role="img" aria-label="Photograph not available"><span>Photograph not available</span></div>'}
-      <div><span class="card-tag">${escapeHtml(profile.district)}</span><h3>${escapeHtml(profile.name)}</h3><p><strong>${escapeHtml(profile.craft)}</strong></p><p>${escapeHtml(profile.description)}</p></div></article>`;
+      ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(t("artisan.photoAlt", { name: profile.name }))}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'artisan-image-fallback',textContent:${JSON.stringify(t("artisan.photoUnavailable"))}}))">`
+      : `<div class="artisan-image-fallback" role="img" aria-label="${escapeHtml(t("artisan.noPhoto"))}"><span>${escapeHtml(t("artisan.noPhoto"))}</span></div>`}
+      <div><span class="card-tag">${escapeHtml(language.district(profile.district))}</span><h3>${escapeHtml(profile.name)}</h3><p><strong>${escapeHtml(profile.craft)}</strong></p><p>${escapeHtml(profile.description)}</p></div></article>`;
   }));
   grid.innerHTML = cards.join("");
 }
@@ -111,11 +128,10 @@ async function loadPublicProfiles() {
   const { data, error } = await supabaseClient
     .from("approved_artisan_profiles")
     .select("name,district,craft,description,image_path")
-    .eq("status", "approved")
     .order("name");
   if (error) {
     console.error("Approved artisan profiles could not be loaded:", error);
-    showPublicStatus("Could not load approved artisans. Please try again later.", "error");
+    showPublicStatus(t("artisan.profilesLoadFailed"), "error");
     document.getElementById("artisanGrid").innerHTML = "";
     return;
   }
@@ -126,18 +142,16 @@ async function loadPublicProfiles() {
 
 function renderProfileStatus(profile) {
   if (!profile) {
-    showSubmissionStatus("Create your artisan profile and submit it for review.");
+    showSubmissionStatus(t("artisan.noApprovedProfile"));
     return;
   }
-  const reason = profile.status === "rejected" && profile.rejection_reason
-    ? ` Reason: ${profile.rejection_reason}`
-    : "";
+  const reason = profile.status === "rejected" && profile.rejection_reason;
   const note = profile.status === "approved"
-    ? " Your profile is visible in the public directory."
+    ? ` ${t("artisan.profileVisible")}`
     : profile.status === "rejected"
-      ? " Update the form to resubmit your profile."
+      ? ` ${t("artisan.updateResubmit")}`
       : "";
-  showSubmissionStatus(`${statusLabel(profile.status)}.${note}${reason}`, profile.status === "rejected" ? "error" : "success");
+  showSubmissionStatus(`${statusLabel(profile.status)}.${note}${reason ? t("artisan.reason", { reason: profile.rejection_reason }) : ""}`, profile.status === "rejected" ? "error" : "success");
 }
 
 function fillProfileForm(profile) {
@@ -173,11 +187,11 @@ async function renderMyProducts() {
     .order("created_at", { ascending: false });
   if (error) {
     console.error("Your product submissions could not be loaded:", error);
-    showSubmissionStatus("Could not load your product submissions.", "error");
+    showSubmissionStatus(t("artisan.productsLoadFailed"), "error");
     return;
   }
   if (!data?.length) {
-    list.innerHTML = '<p class="empty-message">You have not submitted any products yet.</p>';
+    list.innerHTML = `<p class="empty-message">${escapeHtml(t("artisan.noProducts"))}</p>`;
     return;
   }
   const cards = await Promise.all(data.map(async product => {
@@ -188,7 +202,7 @@ async function renderMyProducts() {
     return `<article class="my-product-card">
       ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(product.name)}" loading="lazy">` : ""}
       <div><span class="card-tag">${escapeHtml(statusLabel(product.status))}</span><h4>${escapeHtml(product.name)}</h4><p>${escapeHtml(product.craft_category)}</p>${rejection}
-      <button type="button" class="secondary-btn edit-product-btn" data-product-id="${escapeHtml(product.id)}">Edit and resubmit</button></div>
+      <button type="button" class="secondary-btn edit-product-btn" data-product-id="${escapeHtml(product.id)}">${escapeHtml(t("artisan.editProduct"))}</button></div>
     </article>`;
   }));
   list.innerHTML = cards.join("");
@@ -216,8 +230,8 @@ function beginProductEdit(product) {
   document.getElementById("productDescription").value = product.description || "";
   document.getElementById("productPrice").value = product.price ?? "";
   document.getElementById("productPhoto").value = "";
-  document.getElementById("productFormHeading").textContent = `Edit ${product.name}`;
-  document.getElementById("productSubmitButton").textContent = "Save changes for review";
+  document.getElementById("productFormHeading").textContent = t("artisan.editNamed", { name: product.name });
+  document.getElementById("productSubmitButton").textContent = t("artisan.saveReview");
   document.getElementById("cancelProductEdit").hidden = false;
   document.getElementById("productName").focus();
 }
@@ -225,8 +239,8 @@ function beginProductEdit(product) {
 function resetProductForm() {
   editingProduct = null;
   document.getElementById("productForm").reset();
-  document.getElementById("productFormHeading").textContent = "Submit a product";
-  document.getElementById("productSubmitButton").textContent = "Submit product for review";
+  document.getElementById("productFormHeading").textContent = t("artisan.submitProduct");
+  document.getElementById("productSubmitButton").textContent = t("artisan.submitReview");
   document.getElementById("cancelProductEdit").hidden = true;
   updateCustomCraft(productCategory, productCategoryOtherField, document.getElementById("productCategoryOther"));
 }
@@ -234,17 +248,17 @@ function resetProductForm() {
 async function currentAuthenticatedUser() {
   const { data, error } = await supabaseClient.auth.getUser();
   if (error) throw error;
-  if (!data.user) throw new Error("Please sign in again.");
+  if (!data.user) throw new Error(t("artisan.signInAgain"));
   return data.user;
 }
 
 async function uploadWork(file, user, category) {
   if (!file) return null;
   if (!ALLOWED_IMAGE_TYPES.has(file.type)) {
-    throw new Error("Choose a JPEG, PNG or WebP image.");
+    throw new Error(t("artisan.invalidImage"));
   }
   if (file.size > MAX_IMAGE_SIZE) {
-    throw new Error("Please choose an image smaller than 5 MB.");
+    throw new Error(t("artisan.imageTooLarge"));
   }
   const extension = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[file.type];
   const path = `${user.id}/${category}/${crypto.randomUUID()}.${extension}`;
@@ -262,7 +276,7 @@ async function removeUploadedFile(path) {
   const { error } = await supabaseClient.storage.from("artisan-work").remove([path]);
   if (error) {
     console.error("Uploaded image cleanup failed:", error);
-    return " The new image uploaded but could not be cleaned up after the save failed.";
+    return t("artisan.imageCleanup");
   }
   return "";
 }
@@ -275,7 +289,7 @@ async function loadProfile(user) {
     .maybeSingle();
   if (error) {
     console.error("Your artisan profile could not be loaded:", error);
-    showSubmissionStatus("Could not read your profile or its review status.", "error");
+    showSubmissionStatus(t("artisan.profileReadFailed"), "error");
     return;
   }
   currentProfile = data;
@@ -332,9 +346,9 @@ async function handleProfileSubmit(event) {
     setProductEligibility();
     await renderMyProducts();
     await loadPublicProfiles();
-    showSubmissionStatus("Profile saved and sent for review. Editing returns it to pending status.", "success");
+    showSubmissionStatus(t("artisan.profileSaved"), "success");
   } catch (error) {
-    showSubmissionStatus(error.message || "Profile submission failed.", "error");
+    showSubmissionStatus(error.message || t("artisan.profileFailed"), "error");
   }
 }
 
@@ -344,7 +358,7 @@ async function handleProductSubmit(event) {
   try {
     const user = await currentAuthenticatedUser();
     if (currentProfile?.status !== "approved") {
-      throw new Error("Your artisan profile must be approved before you can submit products.");
+      throw new Error(t("artisan.mustApprove"));
     }
     const photo = document.getElementById("productPhoto").files[0];
     if (photo) uploadedPath = await uploadWork(photo, user, "products");
@@ -367,10 +381,10 @@ async function handleProductSubmit(event) {
     }
 
     resetProductForm();
-    showSubmissionStatus("Product saved and sent for review. Editing returns it to pending status.", "success");
+    showSubmissionStatus(t("artisan.productSaved"), "success");
     await renderMyProducts();
   } catch (error) {
-    showSubmissionStatus(error.message || "Product submission failed.", "error");
+    showSubmissionStatus(error.message || t("artisan.productFailed"), "error");
   }
 }
 
@@ -384,14 +398,14 @@ async function signIn(event) {
     showPublicStatus(error.message, "error");
     return;
   }
-  showPublicStatus("Signed in successfully.", "success");
+  showPublicStatus(t("artisan.signedIn"), "success");
 }
 
 async function signUp() {
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
   if (!email || password.length < 8) {
-    showPublicStatus("Enter a valid email and a password of at least 8 characters.", "error");
+    showPublicStatus(t("artisan.invalidCredentials"), "error");
     return;
   }
   const { error } = await supabaseClient.auth.signUp({ email, password });
@@ -399,7 +413,7 @@ async function signUp() {
     showPublicStatus(error.message, "error");
     return;
   }
-  showPublicStatus("Account created. Check your email if confirmation is required, then sign in.", "success");
+  showPublicStatus(t("artisan.accountCreated"), "success");
 }
 
 async function signOut() {
@@ -409,7 +423,7 @@ async function signOut() {
     return;
   }
   await refreshSession(null);
-  showPublicStatus("Signed out.", "success");
+  showPublicStatus(t("artisan.signedOut"), "success");
 }
 
 async function initializeArtisanPortal() {
@@ -431,6 +445,14 @@ async function initializeArtisanPortal() {
   document.getElementById("profileForm").addEventListener("submit", handleProfileSubmit);
   document.getElementById("productForm").addEventListener("submit", handleProductSubmit);
   document.getElementById("cancelProductEdit").addEventListener("click", resetProductForm);
+  document.addEventListener("heritage-language-change", () => {
+    refreshSelectLabels();
+    const approved = currentProfile?.status === "approved";
+    document.getElementById("productRequirement").textContent = t(approved ? "artisan.productRuleApproved" : "artisan.productRule");
+    renderProfileStatus(currentProfile);
+    renderProfiles();
+    if (currentUser && currentProfile) renderMyProducts();
+  });
 
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     window.setTimeout(() => refreshSession(session), 0);
@@ -438,7 +460,7 @@ async function initializeArtisanPortal() {
   const { data, error } = await supabaseClient.auth.getSession();
   if (error) {
     console.error("Could not read the authentication session:", error);
-    showPublicStatus("Could not check the sign-in session. Please reload and try again.", "error");
+    showPublicStatus(t("artisan.sessionFailed"), "error");
     return;
   }
   await refreshSession(data.session);

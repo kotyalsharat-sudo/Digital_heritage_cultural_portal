@@ -1,3 +1,50 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>District Heritage | Heritage Karnataka</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
-<header class="navbar site-header"><a href="index.html" class="logo">Heritage<span> Karnataka</span></a><nav aria-label="Primary navigation"><a href="index.html" data-i18n="nav.home">Home</a><a href="districts.html" data-i18n="nav.places">Places</a><a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a><a href="category.html?category=Traditional" data-i18n="nav.arts">Crafts</a><a href="artisans.html" data-i18n="nav.artisans">Artisans</a></nav><button id="languageBtn" class="language-btn" type="button">ಕನ್ನಡ</button></header>
-<main class="inner-page"><nav aria-label="Breadcrumb"><a class="back-link" href="index.html">Home</a> / <a class="back-link" href="districts.html">All districts</a> / <span id="districtBreadcrumb">District</span></nav><div class="section-heading"><p class="eyebrow">DISTRICT HERITAGE COLLECTION</p><h1 id="districtTitle">Loading district…</h1><p id="districtIntro">Historical places in this district</p></div><div class="filter-bar"><label class="sr-only" for="placeSearch">Search places</label><input id="placeSearch" type="search" placeholder="Search places in this district" aria-label="Search district places"><label class="sr-only" for="placeCategoryFilter">Filter by category</label><select id="placeCategoryFilter" aria-label="Filter by category"><option value="">All categories</option></select></div><p id="placeStatus" class="status-message" role="status" hidden></p><div class="card-grid" id="placeGrid"><p class="empty-message">Loading places…</p></div></main><footer class="site-footer"><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p></footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="heritage-media.js"></script><script src="language.js"></script><script src="district.js"></script><script>document.getElementById('districtBreadcrumb').textContent=new URLSearchParams(location.search).get('district')||'District';</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="district.pageTitle">District Heritage | Heritage Karnataka</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="navbar site-header">
+    <a href="index.html" class="logo">Heritage<span> Karnataka</span></a>
+    <nav aria-label="Primary navigation" data-i18n-aria-label="nav.primary">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="districts.html" data-i18n="nav.places">Places</a>
+      <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a>
+      <a href="category.html?category=Traditional" data-i18n="nav.arts">Crafts</a>
+      <a href="artisans.html" data-i18n="nav.artisans">Artisans</a>
+    </nav>
+    <button id="languageBtn" class="language-btn" type="button" data-i18n-aria-label="button.switch">ಕನ್ನಡ</button>
+  </header>
+  <main class="inner-page">
+    <nav aria-label="Breadcrumb" data-i18n-aria-label="nav.breadcrumb">
+      <a class="back-link" href="index.html" data-i18n="nav.home">Home</a> /
+      <a class="back-link" href="districts.html" data-i18n="districts.all">All districts</a> /
+      <span id="districtBreadcrumb" data-i18n="district.breadcrumb">District</span>
+    </nav>
+    <div class="section-heading">
+      <p class="eyebrow" data-i18n="district.collection">DISTRICT HERITAGE COLLECTION</p>
+      <h1 id="districtTitle" data-i18n="district.loading">Loading district…</h1>
+      <p id="districtIntro" data-i18n="district.intro">Historical places in this district</p>
+    </div>
+    <div class="filter-bar">
+      <label class="sr-only" for="placeSearch" data-i18n="district.searchAria">Search places</label>
+      <input id="placeSearch" type="search" placeholder="Search places in this district" aria-label="Search district places" data-i18n-placeholder="district.search" data-i18n-aria-label="district.searchAria">
+      <label class="sr-only" for="placeCategoryFilter" data-i18n="district.filter">Filter by category</label>
+      <select id="placeCategoryFilter" aria-label="Filter by category" data-i18n-aria-label="district.filter">
+        <option value="" data-i18n="district.allCategories">All categories</option>
+      </select>
+    </div>
+    <p id="placeStatus" class="status-message" role="status" hidden></p>
+    <div class="card-grid" id="placeGrid"><p class="empty-message" data-i18n="district.loadingPlaces">Loading places…</p></div>
+  </main>
+  <footer class="site-footer"><p data-i18n="footer.rights">Heritage Karnataka | Digital Heritage & Cultural Portal</p></footer>
+  <script src="supabase-config.js"></script>
+  <script src="heritage-media.js"></script>
+  <script src="language.js"></script>
+  <script src="district.js"></script>
+</body>
+</html>

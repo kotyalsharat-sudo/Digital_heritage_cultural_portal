@@ -4,96 +4,96 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#163b2b">
-  <title>Artisans | Heritage Karnataka</title>
+  <title data-i18n="artisan.titleTag">Artisans | Heritage Karnataka</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">Heritage <span>Karnataka</span></a>
-    <nav aria-label="Primary navigation">
-      <a href="index.html">Home</a>
-      <a href="districts.html">Places</a>
-      <a href="category.html?category=Cultural">Culture</a>
-      <a href="category.html?category=Traditional">Crafts</a>
-      <a href="artisans.html">Artisans</a>
+    <nav aria-label="Primary navigation" data-i18n-aria-label="nav.primary">
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="districts.html" data-i18n="nav.places">Places</a>
+      <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a>
+      <a href="category.html?category=Traditional" data-i18n="nav.arts">Crafts</a>
+      <a href="artisans.html" data-i18n="nav.artisans">Artisans</a>
     </nav>
-    <button class="language-switch" type="button" aria-label="Switch to Kannada">ಕನ್ನಡ</button>
+    <button id="languageBtn" class="language-switch" type="button" data-i18n-aria-label="button.switch">ಕನ್ನಡ</button>
   </header>
 
   <main class="artisan-page">
     <section class="category-hero">
-      <p class="eyebrow">KEEP TRADITIONS ALIVE</p>
-      <h1>Artisans of Karnataka</h1>
-      <p>Discover approved artisan profiles and handmade work, or submit your practice for review.</p>
+      <p class="eyebrow" data-i18n="artisan.eyebrow">KEEP TRADITIONS ALIVE</p>
+      <h1 data-i18n="artisan.title">Artisans of Karnataka</h1>
+      <p data-i18n="artisan.intro">Discover approved artisan profiles and handmade work, or submit your practice for review.</p>
     </section>
 
     <div id="schemaNotice" class="schema-notice" role="status">
-      Artisan submissions are paused until the moderation schema and its security policies are deployed and verified. Existing accounts and records are not changed.
+      <span data-i18n="artisan.notice">Artisan submissions are paused until the moderation schema and its security policies are deployed and verified. Existing accounts and records are not changed.</span>
     </div>
 
     <section id="artisanExperience" hidden>
       <div class="filter-bar category-filters artisan-filters">
         <label>
-          <span>Search artisans or crafts</span>
-          <input id="artisanSearch" type="search" placeholder="Search name, craft or description">
+          <span data-i18n="artisan.searchLabel">Search artisans or crafts</span>
+          <input id="artisanSearch" type="search" placeholder="Search name, craft or description" data-i18n-placeholder="artisan.search">
         </label>
         <label>
-          <span>District</span>
-          <select id="artisanDistrict"><option value="">All districts</option></select>
+          <span data-i18n="artisan.district">District</span>
+          <select id="artisanDistrict"><option value="" data-i18n="artisan.allDistricts">All districts</option></select>
         </label>
       </div>
       <p id="publicStatus" class="category-status" role="status" hidden></p>
 
       <div class="artisan-layout">
-        <section class="artisan-directory" aria-label="Approved artisans">
-          <h2>Approved artisan community</h2>
+        <section class="artisan-directory" aria-label="Approved artisan community" data-i18n-aria-label="artisan.directory">
+          <h2 data-i18n="artisan.directory">Approved artisan community</h2>
           <div id="artisanGrid" class="artisan-grid"></div>
         </section>
 
         <aside class="auth-panel">
           <div id="authArea">
-            <h2>Artisan account</h2>
-            <p>Sign in or create an account to submit a profile and products.</p>
+            <h2 data-i18n="artisan.account">Artisan account</h2>
+            <p data-i18n="artisan.accountIntro">Sign in or create an account to submit a profile and products.</p>
             <form id="authForm">
-              <div class="form-field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
-              <div class="form-field"><label for="authPassword">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></div>
-              <div class="form-actions"><button class="primary-btn" type="submit">Sign in</button><button class="secondary-btn" type="button" id="signUpBtn">Create account</button></div>
+              <div class="form-field"><label for="authEmail" data-i18n="artisan.email">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
+              <div class="form-field"><label for="authPassword" data-i18n="artisan.password">Password</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" required></div>
+              <div class="form-actions"><button class="primary-btn" type="submit" data-i18n="artisan.signIn">Sign in</button><button class="secondary-btn" type="button" id="signUpBtn" data-i18n="artisan.createAccount">Create account</button></div>
             </form>
           </div>
 
           <div id="profileArea" hidden>
-            <h2>My artisan profile</h2>
+            <h2 data-i18n="artisan.profile">My artisan profile</h2>
             <div id="submissionStatus" class="status-message" role="status" hidden></div>
-            <p class="submission-hint">Editing a profile sends it back to pending review. Contact information is not shown publicly.</p>
+            <p class="submission-hint" data-i18n="artisan.editNote">Editing a profile sends it back to pending review. Contact information is not shown publicly.</p>
             <form id="profileForm">
               <div class="form-grid">
-                <div class="form-field"><label for="profileName">Name</label><input id="profileName" required minlength="2" maxlength="120"></div>
-                <div class="form-field"><label for="profileDistrict">District</label><select id="profileDistrict" required></select></div>
-                <div class="form-field full"><label for="profileCraft">Craft or traditional art</label><select id="profileCraft" required></select></div>
-                <div class="form-field full" id="profileCraftOtherField" hidden><label for="profileCraftOther">Describe your craft</label><input id="profileCraftOther" maxlength="120"></div>
-                <div class="form-field full"><label for="profileDescription">Background and description</label><textarea id="profileDescription" rows="5" required minlength="20" maxlength="3000"></textarea></div>
-                <div class="form-field full"><label for="profileContact">Contact information (private)</label><input id="profileContact" maxlength="300" autocomplete="tel"></div>
-                <div class="form-field full"><label for="profilePhoto">Profile photograph</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP; maximum 5 MB.</small></div>
+                <div class="form-field"><label for="profileName" data-i18n="artisan.name">Name</label><input id="profileName" required minlength="2" maxlength="120"></div>
+                <div class="form-field"><label for="profileDistrict" data-i18n="artisan.district">District</label><select id="profileDistrict" required></select></div>
+                <div class="form-field full"><label for="profileCraft" data-i18n="artisan.craft">Craft or traditional art</label><select id="profileCraft" required></select></div>
+                <div class="form-field full" id="profileCraftOtherField" hidden><label for="profileCraftOther" data-i18n="artisan.describeCraft">Describe your craft</label><input id="profileCraftOther" maxlength="120"></div>
+                <div class="form-field full"><label for="profileDescription" data-i18n="artisan.background">Background and description</label><textarea id="profileDescription" rows="5" required minlength="20" maxlength="3000"></textarea></div>
+                <div class="form-field full"><label for="profileContact" data-i18n="artisan.contact">Contact information (private)</label><input id="profileContact" maxlength="300" autocomplete="tel"></div>
+                <div class="form-field full"><label for="profilePhoto" data-i18n="artisan.photo">Profile photograph</label><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp"><small data-i18n="artisan.fileHelp">JPEG, PNG or WebP; maximum 5 MB.</small></div>
               </div>
-              <div class="form-actions"><button class="primary-btn" type="submit">Save profile for review</button><button class="secondary-btn" type="button" id="signOutBtn">Sign out</button></div>
+              <div class="form-actions"><button class="primary-btn" type="submit" data-i18n="artisan.saveProfile">Save profile for review</button><button class="secondary-btn" type="button" id="signOutBtn" data-i18n="artisan.signOut">Sign out</button></div>
             </form>
 
             <section class="product-submissions" aria-labelledby="productHeading">
-              <h3 id="productHeading">My product submissions</h3>
-              <p id="productRequirement" class="submission-hint">Products can be submitted after your artisan profile is approved.</p>
+              <h3 id="productHeading" data-i18n="artisan.products">My product submissions</h3>
+              <p id="productRequirement" class="submission-hint" data-i18n="artisan.productRule">Products can be submitted after your artisan profile is approved.</p>
               <div id="myProducts" class="my-products" aria-live="polite"></div>
               <form id="productForm">
                 <fieldset id="productFieldset" disabled>
                   <legend id="productFormHeading">Submit a product</legend>
                   <div class="form-grid">
-                    <div class="form-field"><label for="productName">Product name</label><input id="productName" required minlength="2" maxlength="160"></div>
-                    <div class="form-field"><label for="productCategory">Craft category</label><select id="productCategory" required></select></div>
-                    <div class="form-field full" id="productCategoryOtherField" hidden><label for="productCategoryOther">Describe the craft category</label><input id="productCategoryOther" maxlength="120"></div>
-                    <div class="form-field full"><label for="productDescription">Description</label><textarea id="productDescription" rows="3" required minlength="10" maxlength="3000"></textarea></div>
-                    <div class="form-field"><label for="productPrice">Price (optional)</label><input id="productPrice" type="number" min="0" max="9999999999" step="0.01"></div>
-                    <div class="form-field"><label for="productPhoto">Photograph</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG or WebP; maximum 5 MB.</small></div>
+                    <div class="form-field"><label for="productName" data-i18n="artisan.productName">Product name</label><input id="productName" required minlength="2" maxlength="160"></div>
+                    <div class="form-field"><label for="productCategory" data-i18n="artisan.category">Craft category</label><select id="productCategory" required></select></div>
+                    <div class="form-field full" id="productCategoryOtherField" hidden><label for="productCategoryOther" data-i18n="artisan.otherCategory">Describe the craft category</label><input id="productCategoryOther" maxlength="120"></div>
+                    <div class="form-field full"><label for="productDescription" data-i18n="artisan.description">Description</label><textarea id="productDescription" rows="3" required minlength="10" maxlength="3000"></textarea></div>
+                    <div class="form-field"><label for="productPrice" data-i18n="artisan.price">Price (optional)</label><input id="productPrice" type="number" min="0" max="9999999999" step="0.01"></div>
+                    <div class="form-field"><label for="productPhoto" data-i18n="artisan.productPhoto">Photograph</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><small data-i18n="artisan.fileHelp">JPEG, PNG or WebP; maximum 5 MB.</small></div>
                   </div>
-                  <div class="form-actions"><button class="primary-btn" type="submit" id="productSubmitButton">Submit product for review</button><button class="secondary-btn" type="button" id="cancelProductEdit" hidden>Cancel edit</button></div>
+                  <div class="form-actions"><button class="primary-btn" type="submit" id="productSubmitButton" data-i18n="artisan.submitReview">Submit product for review</button><button class="secondary-btn" type="button" id="cancelProductEdit" data-i18n="artisan.cancelEdit" hidden>Cancel edit</button></div>
                 </fieldset>
               </form>
             </section>
@@ -104,12 +104,12 @@
   </main>
 
   <footer class="site-footer">
-    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p>Preserving our past, inspiring our future.</p></div>
-    <nav aria-label="Footer navigation">
-      <a href="districts.html">Historical places</a>
-      <a href="category.html?category=Cultural">Culture & festivals</a>
-      <a href="category.html?category=Traditional">Arts & crafts</a>
-      <a href="artisans.html">Artisan community</a>
+    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p data-i18n="footer.tagline">Preserving our past, inspiring our future.</p></div>
+    <nav aria-label="Footer navigation" data-i18n-aria-label="nav.footer">
+      <a href="districts.html" data-i18n="footer.places">Historical places</a>
+      <a href="category.html?category=Cultural" data-i18n="footer.culture">Culture & festivals</a>
+      <a href="category.html?category=Traditional" data-i18n="footer.arts">Arts & crafts</a>
+      <a href="artisans.html" data-i18n="footer.artisans">Artisan community</a>
     </nav>
   </footer>
 

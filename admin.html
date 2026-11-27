@@ -4,61 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#163b2b">
-  <title>Administration | Heritage Karnataka</title>
+  <title data-i18n="admin.titleTag">Administration | Heritage Karnataka</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">Heritage <span>Karnataka</span></a>
-    <nav aria-label="Primary navigation">
-      <a href="index.html">Public site</a>
-      <a href="districts.html">Places</a>
-      <a href="category.html?category=Cultural">Culture</a>
+    <nav aria-label="Primary navigation" data-i18n-aria-label="nav.primary">
+      <a href="index.html" data-i18n="nav.public">Public site</a>
+      <a href="districts.html" data-i18n="nav.places">Places</a>
+      <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a>
     </nav>
-    <button id="languageBtn" class="language-switch" type="button" aria-label="Switch to Kannada">ಕನ್ನಡ</button>
+    <button id="languageBtn" class="language-switch" type="button" data-i18n-aria-label="button.switch">ಕನ್ನಡ</button>
   </header>
 
   <main id="adminAccess" class="admin-access">
     <section class="category-hero">
-      <p class="eyebrow">AUTHORIZED ACCESS ONLY</p>
-      <h1>Portal administration</h1>
-      <p>Review and manage approved portal content.</p>
+      <p class="eyebrow" data-i18n="admin.eyebrow">AUTHORIZED ACCESS ONLY</p>
+      <h1 data-i18n="admin.title">Portal administration</h1>
+      <p data-i18n="admin.intro">Review and manage approved portal content.</p>
     </section>
     <div id="adminSchemaNotice" class="schema-notice" role="status">
-      Administration is paused until the moderation schema and its security policies are deployed and verified. No sign-in or data requests are made from this page.
+      <span data-i18n="admin.schemaNotice">Administration is paused until the moderation schema and its security policies are deployed and verified. No sign-in or data requests are made from this page.</span>
     </div>
     <form id="adminAuthForm" class="auth-panel admin-login-form" hidden>
-      <h2>Administrator sign in</h2>
-      <div class="form-field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required></div>
-      <div class="form-field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
-      <div class="form-actions"><button class="primary-btn" type="submit">Sign in</button></div>
+      <h2 data-i18n="admin.signInTitle">Administrator sign in</h2>
+      <div class="form-field"><label for="adminEmail" data-i18n="artisan.email">Email</label><input id="adminEmail" type="email" autocomplete="username" required></div>
+      <div class="form-field"><label for="adminPassword" data-i18n="artisan.password">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required></div>
+      <div class="form-actions"><button class="primary-btn" type="submit" data-i18n="artisan.signIn">Sign in</button></div>
       <p id="adminAuthStatus" class="status-message" role="status" hidden></p>
     </form>
   </main>
 
   <main id="adminShell" class="admin-shell" hidden>
-    <aside class="admin-sidebar" aria-label="Administration sections">
-      <button class="active" type="button" data-view="overview" aria-current="page">Overview</button>
-      <button type="button" data-view="profiles">Artisan profiles</button>
-      <button type="button" data-view="products">Products</button>
-      <button type="button" data-view="heritage">Heritage places</button>
-      <button type="button" data-view="culture">Culture</button>
-      <button type="button" data-view="crafts">Traditional crafts</button>
-      <button id="adminSignOut" type="button">Sign out</button>
+    <aside class="admin-sidebar" aria-label="Administration sections" data-i18n-aria-label="admin.sections">
+      <button class="active" type="button" data-view="overview" aria-current="page" data-i18n="admin.overview">Overview</button>
+      <button type="button" data-view="profiles" data-i18n="admin.profiles">Artisan profiles</button>
+      <button type="button" data-view="products" data-i18n="admin.products">Products</button>
+      <button type="button" data-view="heritage" data-i18n="admin.heritage">Heritage places</button>
+      <button type="button" data-view="culture" data-i18n="admin.culture">Culture</button>
+      <button type="button" data-view="crafts" data-i18n="admin.crafts">Traditional crafts</button>
+      <button id="adminSignOut" type="button" data-i18n="admin.signOut">Sign out</button>
     </aside>
     <section class="admin-main">
-      <h1 id="adminTitle">Overview</h1>
+      <h1 id="adminTitle" data-i18n="admin.overview">Overview</h1>
       <p id="adminStatus" class="category-status" role="status" hidden></p>
       <div id="adminContent"></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p>Preserving our past, inspiring our future.</p></div>
-    <nav aria-label="Footer navigation">
-      <a href="districts.html">Historical places</a>
-      <a href="category.html?category=Cultural">Culture & festivals</a>
-      <a href="category.html?category=Traditional">Arts & crafts</a>
+    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p data-i18n="footer.tagline">Preserving our past, inspiring our future.</p></div>
+    <nav aria-label="Footer navigation" data-i18n-aria-label="nav.footer">
+      <a href="districts.html" data-i18n="footer.places">Historical places</a>
+      <a href="category.html?category=Cultural" data-i18n="footer.culture">Culture & festivals</a>
+      <a href="category.html?category=Traditional" data-i18n="footer.arts">Arts & crafts</a>
     </nav>
   </footer>
 
