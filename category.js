@@ -1,5 +1,202 @@
-const category=new URLSearchParams(location.search).get('category')||'Cultural';const heading=document.getElementById('categoryTitle');const intro=document.getElementById('categoryIntro');const grid=document.getElementById('categoryGrid');const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const isCulture=category==='Cultural';heading.textContent=isCulture?'Culture & Festivals':'Traditional Arts & Crafts';intro.textContent=isCulture?'Discover festivals, folk performances, music, dance and cultural practices.':'Discover Karnataka’s handloom, crafts, traditional occupations and inherited skills.';
-(async()=>{const {data,error}=await supabaseClient.from('heritage_places').select('id,name,district,category,description,image_url').eq('is_approved',true).eq('category',category).order('name');if(error){console.error(error);grid.innerHTML='<p class="empty-message">Could not load records. Check Supabase connection.</p>';return;}if(!data?.length){grid.innerHTML='<p class="empty-message">No approved records in this category yet. Add entries with category set to '+safe(category)+'.</p>';return;}grid.innerHTML=data.map(p=>`<article class="heritage-card"><img src="${safe(p.image_url||'h_c_pride.png')}" alt="${safe(p.name)}" loading="lazy" onerror="this.src='h_c_pride.png'"><div class="card-content"><span class="card-tag">${safe(category)}</span><h3>${safe(p.name)}</h3><p>${safe(p.description)}</p><p class="card-district">${safe(p.district)} District</p><a class="primary-btn" href="details.html?id=${encodeURIComponent(p.id)}">View details</a></div></article>`).join('');
-document.getElementById('categorySearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();Array.from(grid.children).forEach(card=>{card.hidden=!card.textContent.toLowerCase().includes(q);});});
-})();
+const requestedCategory = new URLSearchParams(location.search).get("category") || "Cultural";
+const category = requestedCategory === "Traditional" ? "Traditional" : "Cultural";
+const isCulture = category === "Cultural";
+const cultureItems = [...(window.PORTAL_CULTURE || [])];
+const craftItems = [...(window.PORTAL_CRAFTS || [])];
+let items = isCulture ? cultureItems : craftItems;
+let dataWarning = requestedCategory !== category
+  ? "Unknown collection selected. Showing Culture & Festivals."
+  : "";
+
+const title = document.getElementById("categoryTitle");
+const intro = document.getElementById("categoryIntro");
+const breadcrumb = document.getElementById("categoryBreadcrumb");
+const listView = document.getElementById("categoryListView");
+const detailView = document.getElementById("categoryDetail");
+const grid = document.getElementById("categoryGrid");
+const status = document.getElementById("categoryStatus");
+const search = document.getElementById("categorySearch");
+const typeFilter = document.getElementById("categoryType");
+const regionFilter = document.getElementById("categoryRegion");
+const entryId = new URLSearchParams(location.search).get("entry");
+
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[char]);
+
+const safeHttpsUrl = value => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+};
+
+const itemRegion = item => item.region || item.district || "Karnataka";
+const itemImage = item => safeHttpsUrl(item.image || item.image_url);
+const itemSource = item => safeHttpsUrl(item.source || item.source_url);
+
+title.textContent = isCulture ? "Culture & Festivals" : "Traditional Arts & Crafts";
+intro.textContent = isCulture
+  ? "Discover festivals, folk performances, music, dance and cultural practices across Karnataka."
+  : "Explore Karnataka's traditional arts, textile practices and craft communities.";
+breadcrumb.textContent = title.textContent;
+document.title = `${title.textContent} | Heritage Karnataka`;
+
+function showStatus(message) {
+  status.hidden = !message;
+  status.textContent = message;
+}
+
+function imageMarkup(item, detail = false) {
+  const image = itemImage(item);
+  if (!image) {
+    return '<div class="culture-image-fallback" role="img" aria-label="Photograph not yet available"><span>Photograph not yet available</span></div>';
+  }
+  const alt = item.image_alt || `${item.name} in ${itemRegion(item)}`;
+  if (!detail) {
+    return `<img class="culture-card-image" src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'culture-image-fallback',textContent:'Photograph unavailable'}))">`;
+  }
+  const source = safeHttpsUrl(item.image_source || item.source || item.source_url);
+  const attribution = item.credit && item.license
+    ? `${item.credit} · ${item.license}`
+    : "Photograph source attribution";
+  return `<figure class="culture-detail-figure"><img src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'culture-image-fallback',textContent:'Photograph unavailable'}))"><figcaption>${source ? `<a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(attribution)}</a>` : escapeHtml(attribution)}</figcaption></figure>`;
+}
+
+function renderEntry(item) {
+  const source = itemSource(item);
+  const detailTitle = item.name_kn ? `${item.name} · ${item.name_kn}` : item.name;
+  const detailText = item.description || "A detailed description has not yet been added.";
+  const significance = item.significance || "";
+  const history = item.history || "";
+  const techniques = item.techniques || "";
+  detailView.innerHTML = `
+    <a class="culture-back-link" href="category.html?category=${encodeURIComponent(category)}">← Back to ${escapeHtml(title.textContent)}</a>
+    ${imageMarkup(item, true)}
+    <div class="culture-detail-copy">
+      <p class="eyebrow">${escapeHtml(item.type || (isCulture ? "Cultural tradition" : "Traditional craft"))}</p>
+      <h2 id="detailTitle">${escapeHtml(detailTitle)}</h2>
+      <p class="culture-region">${escapeHtml(itemRegion(item))}</p>
+      <h3>About this tradition</h3>
+      <p>${escapeHtml(detailText)}</p>
+      ${significance ? `<h3>Cultural significance</h3><p>${escapeHtml(significance)}</p>` : ""}
+      ${history ? `<h3>History</h3><p>${escapeHtml(history)}</p>` : ""}
+      ${techniques ? `<h3>Materials and techniques</h3><p>${escapeHtml(techniques)}</p>` : ""}
+      ${source ? `<p class="culture-source"><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Read the cited source</a></p>` : '<p class="culture-source">A source has not yet been recorded for this entry.</p>'}
+    </div>`;
+  listView.hidden = true;
+  detailView.hidden = false;
+  breadcrumb.textContent = item.name;
+  document.title = `${item.name} | Heritage Karnataka`;
+}
+
+function renderList() {
+  const query = search.value.trim().toLocaleLowerCase();
+  const selectedType = typeFilter.value;
+  const selectedRegion = regionFilter.value;
+  const filtered = items.filter(item => {
+    const searchable = `${item.name} ${item.name_kn || ""} ${item.description || ""} ${item.significance || ""} ${item.type || ""} ${itemRegion(item)}`.toLocaleLowerCase();
+    return (!query || searchable.includes(query))
+      && (!selectedType || item.type === selectedType)
+      && (!selectedRegion || itemRegion(item) === selectedRegion);
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = "";
+    showStatus(dataWarning || "No entries match these filters.");
+    return;
+  }
+
+  showStatus(dataWarning);
+  grid.innerHTML = filtered.map(item => {
+    const href = `category.html?category=${encodeURIComponent(category)}&entry=${encodeURIComponent(item.id)}`;
+    const source = itemSource(item);
+    return `<article class="culture-card">
+      ${imageMarkup(item)}
+      <div class="culture-card-copy">
+        <span class="card-tag">${escapeHtml(item.type || (isCulture ? "Cultural tradition" : "Traditional craft"))}</span>
+        <h2>${escapeHtml(item.name)}</h2>
+        <p class="culture-region">${escapeHtml(itemRegion(item))}</p>
+        <p>${escapeHtml(item.description || "A detailed description has not yet been added.")}</p>
+        <div class="culture-card-links">
+          <a class="text-link" href="${href}">Explore this entry →</a>
+          ${source ? `<a class="culture-source-link" href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">Source</a>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function updateFilters() {
+  const types = [...new Set(items.map(item => item.type).filter(Boolean))].sort();
+  const regions = [...new Set(items.map(itemRegion))].sort();
+  types.forEach(value => typeFilter.add(new Option(value, value)));
+  regions.forEach(value => regionFilter.add(new Option(value, value)));
+}
+
+function mergeLiveCulture(rows) {
+  const mapped = rows.map(row => {
+    const curated = cultureItems.find(item => item.name.toLocaleLowerCase() === String(row.name).toLocaleLowerCase());
+    if (curated) {
+      return {
+        ...curated,
+        district: row.district || curated.district,
+        description: row.description || curated.description,
+        significance: row.significance || curated.significance,
+        type: row.type || curated.type,
+        image: safeHttpsUrl(row.image_url) || curated.image,
+        source: safeHttpsUrl(row.source_url) || curated.source
+      };
+    }
+    return {
+      id: `culture-${row.id}`,
+      name: row.name,
+      name_kn: row.name_kn,
+      district: row.district,
+      region: row.district,
+      description: row.description,
+      significance: row.significance,
+      type: row.type,
+      image: safeHttpsUrl(row.image_url),
+      source: safeHttpsUrl(row.source_url)
+    };
+  });
+  const liveNames = new Set(mapped.map(item => item.name.toLocaleLowerCase()));
+  return [...mapped, ...cultureItems.filter(item => !liveNames.has(item.name.toLocaleLowerCase()))];
+}
+
+async function loadApprovedCulture() {
+  if (!isCulture || window.PORTAL_MODERATION_SCHEMA_READY !== true) return;
+  const { data, error } = await supabaseClient
+    .from("cultural_entries")
+    .select("id,name,name_kn,district,description,significance,type,image_url,source_url")
+    .eq("status", "approved")
+    .order("name");
+  if (error) {
+    console.error("Approved cultural entries could not be loaded:", error);
+    dataWarning = "Live cultural entries could not be loaded. Showing the verified reference collection instead.";
+    return;
+  }
+  items = mergeLiveCulture(data || []);
+}
+
+async function initialize() {
+  await loadApprovedCulture();
+  if (entryId) {
+    const entry = items.find(item => String(item.id) === entryId);
+    if (entry) {
+      renderEntry(entry);
+      return;
+    }
+    dataWarning = "This entry is unavailable. Showing the collection instead.";
+  }
+  updateFilters();
+  renderList();
+}
+
+search.addEventListener("input", renderList);
+typeFilter.addEventListener("change", renderList);
+regionFilter.addEventListener("change", renderList);
+initialize();

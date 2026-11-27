@@ -1,1 +1,74 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Culture & Traditions | Heritage Karnataka</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body><header class="navbar"><a href="index.html" class="logo">Heritage<span> Karnataka</span></a><nav><a href="index.html">Home</a><a href="districts.html">Historical Places</a></nav></header><main class="inner-page"><div class="section-heading"><p class="eyebrow">KARNATAKA'S LIVING HERITAGE</p><h1 id="categoryTitle">Culture & Traditions</h1><p id="categoryIntro">Explore cultural heritage across Karnataka.</p></div><div class="filter-bar"><input id="categorySearch" type="search" placeholder="Search names, districts or traditions" aria-label="Search category"></div><div class="card-grid" id="categoryGrid"><p class="empty-message">Loading...</p></div></main><footer><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p></footer><script src="supabase-config.js"></script><script src="category.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#163b2b">
+  <title>Culture & Festivals | Heritage Karnataka</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Heritage <span>Karnataka</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="districts.html">Places</a>
+      <a href="category.html?category=Cultural">Culture</a>
+      <a href="category.html?category=Traditional">Crafts</a>
+      <a href="artisans.html">Artisans</a>
+    </nav>
+    <button class="language-switch" type="button" aria-label="Switch to Kannada">ಕನ್ನಡ</button>
+  </header>
+
+  <main class="category-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span aria-hidden="true"> / </span>
+      <span id="categoryBreadcrumb">Culture & Festivals</span>
+    </nav>
+
+    <section class="category-hero">
+      <p class="eyebrow">KARNATAKA'S LIVING HERITAGE</p>
+      <h1 id="categoryTitle">Culture & Festivals</h1>
+      <p id="categoryIntro">Discover festivals, folk performances, music, dance and cultural practices across Karnataka.</p>
+    </section>
+
+    <section id="categoryListView" aria-labelledby="categoryTitle">
+      <div class="filter-bar category-filters">
+        <label>
+          <span>Search traditions</span>
+          <input id="categorySearch" type="search" placeholder="Search names, regions or traditions">
+        </label>
+        <label>
+          <span>Tradition type</span>
+          <select id="categoryType"><option value="">All types</option></select>
+        </label>
+        <label>
+          <span>Region</span>
+          <select id="categoryRegion"><option value="">All regions</option></select>
+        </label>
+      </div>
+      <p id="categoryStatus" class="category-status" role="status" hidden></p>
+      <div class="culture-grid" id="categoryGrid" aria-live="polite"></div>
+    </section>
+
+    <article id="categoryDetail" class="culture-detail" hidden aria-labelledby="detailTitle"></article>
+  </main>
+
+  <footer class="site-footer">
+    <div><a class="brand" href="index.html">Heritage <span>Karnataka</span></a><p>Preserving our past, inspiring our future.</p></div>
+    <nav aria-label="Footer navigation">
+      <a href="districts.html">Historical places</a>
+      <a href="category.html?category=Cultural">Culture & festivals</a>
+      <a href="category.html?category=Traditional">Arts & crafts</a>
+      <a href="artisans.html">Artisan community</a>
+    </nav>
+    <small>Photographs are credited to their creators and linked to source and licence details.</small>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="content-data.js"></script>
+  <script src="category.js"></script>
+  <script src="language.js"></script>
+</body>
+</html>

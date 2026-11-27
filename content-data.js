@@ -1,10 +1,95 @@
 window.PORTAL_CULTURE = [
-  {name:"Mysore Dasara", district:"Mysuru", type:"Festival", description:"A ten-day festival centred on Mysuru, with public celebrations and a long-standing royal tradition.", significance:"The festival remains a prominent expression of Mysuru's civic and cultural identity.", source:"https://mysoredasara.gov.in/"},
-  {name:"Ugadi", district:"Across Karnataka", type:"Festival", description:"The Kannada New Year is observed with family gatherings, seasonal foods and the symbolic bevu-bella mixture.", significance:"Welcomes a new year in the lunisolar calendar and reflects the balance of life's experiences.", source:"https://karnatakatourism.org/"},
-  {name:"Yakshagana", district:"Coastal Karnataka", type:"Theatre and music", description:"A regional performance tradition combining music, dance, dialogue, elaborate costumes and stories.", significance:"An important living performance tradition of coastal Karnataka.", source:"https://www.sangeetnatak.gov.in/"},
-  {name:"Dollu Kunitha", district:"Central Karnataka", type:"Folk dance", description:"An energetic group drum dance in which performers carry and play large drums in coordinated patterns.", significance:"The drum and ensemble performance are central to this distinctive folk form.", source:"https://www.sangeetnatak.gov.in/"},
-  {name:"Karaga", district:"Bengaluru Urban", type:"Festival and procession", description:"A traditional Bengaluru festival whose public procession is associated with the city's Thigala community.", significance:"A living example of the city's layered community and devotional traditions.", source:"https://karnatakatourism.org/"},
-  {name:"Kambala", district:"Dakshina Kannada and Udupi", type:"Regional tradition", description:"A seasonal buffalo race held on wet tracks in parts of coastal Karnataka.", significance:"A well-known rural sporting and community tradition of the coastal region.", source:"https://karnatakatourism.org/"}
+  {
+    id: "mysore-dasara",
+    name: "Mysore Dasara",
+    name_kn: "ಮೈಸೂರು ದಸರಾ",
+    district: "Mysuru",
+    region: "Mysuru",
+    type: "Festival",
+    description: "A ten-day festival centred on Mysuru, with public celebrations and a long-standing royal tradition.",
+    significance: "The festival remains a prominent expression of Mysuru's civic and cultural identity.",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mysore_Dasara_crowds.jpg/960px-Mysore_Dasara_crowds.jpg",
+    image_alt: "Dasara procession crowds in Mysuru",
+    source: "https://mysoredasara.gov.in/",
+    image_source: "https://commons.wikimedia.org/wiki/File:Mysore_Dasara_crowds.jpg",
+    credit: "Kalyan Kumar",
+    license: "CC BY-SA 2.0"
+  },
+  {
+    id: "ugadi",
+    name: "Ugadi",
+    name_kn: "ಯುಗಾದಿ",
+    district: "Across Karnataka",
+    region: "Across Karnataka",
+    type: "Festival and custom",
+    description: "The Kannada New Year is observed with family gatherings, seasonal foods and the symbolic bevu-bella mixture.",
+    significance: "Welcomes a new year in the lunisolar calendar and reflects the balance of life's experiences.",
+    source: "https://karnatakatourism.org/"
+  },
+  {
+    id: "yakshagana",
+    name: "Yakshagana",
+    name_kn: "ಯಕ್ಷಗಾನ",
+    district: "Coastal Karnataka",
+    region: "Udupi and Dakshina Kannada",
+    type: "Folk theatre, music and dance",
+    description: "A regional performance tradition combining music, dance, dialogue, elaborate costumes and stories.",
+    significance: "An important living performance tradition of coastal Karnataka.",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Yakshagana_12398.jpg/960px-Yakshagana_12398.jpg",
+    image_alt: "Yakshagana performers in traditional costume",
+    source: "https://www.sangeetnatak.gov.in/",
+    image_source: "https://commons.wikimedia.org/wiki/File:Yakshagana_12398.jpg",
+    credit: "Vandana Bhat Kaustubha",
+    license: "CC BY-SA 4.0"
+  },
+  {
+    id: "dollu-kunitha",
+    name: "Dollu Kunitha",
+    name_kn: "ದೊಳ್ಳು ಕುಣಿತ",
+    district: "Central Karnataka",
+    region: "Central Karnataka",
+    type: "Folk dance and music",
+    description: "An energetic group drum dance in which performers carry and play large drums in coordinated patterns.",
+    significance: "The drum and ensemble performance are central to this distinctive folk form.",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Dollu_Kunitha_01.jpg/960px-Dollu_Kunitha_01.jpg",
+    image_alt: "Dollu Kunitha performers playing drums",
+    source: "https://www.sangeetnatak.gov.in/",
+    image_source: "https://commons.wikimedia.org/wiki/File:Dollu_Kunitha_01.jpg",
+    credit: "Navaneeth Krishnan S",
+    license: "CC BY-SA 4.0"
+  },
+  {
+    id: "karaga",
+    name: "Bengaluru Karaga",
+    name_kn: "ಬೆಂಗಳೂರು ಕರಗ",
+    district: "Bengaluru Urban",
+    region: "Bengaluru",
+    type: "Festival and procession",
+    description: "A traditional Bengaluru festival whose public procession is associated with the city's Thigala community.",
+    significance: "A living example of the city's layered community and devotional traditions.",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Decorations_Day_Before_Karaga_Festival.jpg/960px-Decorations_Day_Before_Karaga_Festival.jpg",
+    image_alt: "Floral decorations prepared before Bengaluru Karaga",
+    source: "https://karnatakatourism.org/",
+    image_source: "https://commons.wikimedia.org/wiki/File:Decorations_Day_Before_Karaga_Festival.jpg",
+    credit: "Shri",
+    license: "CC BY-SA 3.0"
+  },
+  {
+    id: "kambala",
+    name: "Kambala",
+    name_kn: "ಕಂಬಳ",
+    district: "Dakshina Kannada and Udupi",
+    region: "Coastal Karnataka",
+    type: "Regional celebration and sport",
+    description: "A seasonal buffalo race held on wet tracks in parts of coastal Karnataka.",
+    significance: "A well-known rural sporting and community tradition of the coastal region.",
+    image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Kambala%2C_he-buffalo_race_at_Vandar_village%2C_Udupi_Dist.%2C_Kar._India.jpg/960px-Kambala%2C_he-buffalo_race_at_Vandar_village%2C_Udupi_Dist.%2C_Kar._India.jpg",
+    image_alt: "Kambala buffalo race at Vandar village in Udupi district",
+    source: "https://karnatakatourism.org/",
+    image_source: "https://commons.wikimedia.org/wiki/File:Kambala,_he-buffalo_race_at_Vandar_village,_Udupi_Dist.,_Kar._India.jpg",
+    credit: "Rayabhari",
+    license: "CC BY-SA 3.0"
+  }
 ];
 
 window.PORTAL_CRAFTS = [
@@ -13,5 +98,5 @@ window.PORTAL_CRAFTS = [
   {name:"Bidriware", district:"Bidar", description:"A Deccan metal craft in which contrasting inlay is set into a darkened alloy surface.", history:"A historic craft associated with Bidar and the Deccan.", techniques:"Casting, engraving, inlay and surface treatment.", source:"https://indianculture.gov.in/"},
   {name:"Kasuti Embroidery", district:"Northern Karnataka", description:"A counted-thread embroidery tradition with geometric and figurative patterns.", history:"A regional textile tradition practised across parts of Karnataka.", techniques:"Hand embroidery using counted stitches.", source:"https://handlooms.nic.in/"},
   {name:"Ilkal Sarees", district:"Bagalkot", description:"Handloom sarees associated with Ilkal, known for characteristic borders and pallus.", history:"A longstanding weaving tradition of northern Karnataka.", techniques:"Handloom weaving with regionally distinctive joining and border methods.", source:"https://ipindia.gov.in/"},
-  {name:"Sandur Lambani Embroidery", district:"Ballari", description:"Colourful Lambani embroidery with mirror work and decorative stitching.", history:"A textile tradition associated with Lambani communities of the Sandur region.", techniques:"Hand embroidery, appliqué and mirror work.", source:"https://indianculture.gov.in/"}
+  {name:"Sandur Lambani Embroidery", district:"Ballari", description:"Colourful Lambani embroidery with mirror work and decorative stitching.", history:"A textile tradition associated with Lambani communities of the Sandur region.", techniques:"Hand embroidery, appliqué and mirror work.", source:"https://indiaculture.gov.in/"}
 ];

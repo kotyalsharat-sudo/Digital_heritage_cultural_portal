@@ -4,7 +4,11 @@ const cardImage=(src,alt,source,credit,license)=>src?`<figure class="image-frame
 
 function renderCultureCards(items){
   const grid=document.getElementById("cultureHighlights");
-  grid.innerHTML=items.slice(0,3).map(item=>`<article class="story-card"><span class="card-tag">${escapeHtml(item.type||"Cultural tradition")}</span><h3>${escapeHtml(item.name)}</h3><p class="card-district">${escapeHtml(item.district||"Karnataka")}</p><p>${escapeHtml(item.description)}</p><p class="story-significance">${escapeHtml(item.significance||"")}</p><a class="text-link" href="${escapeHtml(item.source||"category.html?category=Cultural")}" target="${item.source?"_blank":"_self"}" rel="noopener noreferrer">Source & further reading →</a></article>`).join("");
+  grid.innerHTML=items.slice(0,3).map(item=>{
+    const image=item.image?`<figure class="story-image"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.image_alt||item.name)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'culture-image-fallback',textContent:'Photograph unavailable'}))">${item.image_source?`<figcaption><a href="${escapeHtml(item.image_source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.credit||"Photographer")} · ${escapeHtml(item.license||"Licence details")}</a></figcaption>`:""}</figure>`:'<div class="culture-image-fallback"><span>Photograph not yet available</span></div>';
+    const entryUrl=`category.html?category=Cultural&entry=${encodeURIComponent(item.id)}`;
+    return `<article class="story-card">${image}<span class="card-tag">${escapeHtml(item.type||"Cultural tradition")}</span><h3>${escapeHtml(item.name)}</h3><p class="card-district">${escapeHtml(item.region||item.district||"Karnataka")}</p><p>${escapeHtml(item.description)}</p><p class="story-significance">${escapeHtml(item.significance||"")}</p><a class="text-link" href="${entryUrl}">Explore this tradition →</a>${item.source?`<a class="culture-source-link" href="${escapeHtml(item.source)}" target="_blank" rel="noopener noreferrer">Source</a>`:""}</article>`;
+  }).join("");
 }
 function renderCraftCards(items){
   document.getElementById("craftHighlights").innerHTML=items.slice(0,4).map(item=>`<a class="craft-chip" href="category.html?category=Traditional"><span>${escapeHtml(item.district||"Karnataka")}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p></a>`).join("");
@@ -33,6 +37,7 @@ async function loadFeaturedPlaces(){
 }
 async function loadFeaturedProducts(){
   const grid=document.getElementById("featuredProducts");
+  if(window.PORTAL_MODERATION_SCHEMA_READY!==true){grid.innerHTML='<p class="empty-message">Approved artisan work will appear after the portal moderation schema is securely deployed.</p>';return;}
   const {data,error}=await supabaseClient.from("artisan_products").select("id,name,description,craft_category,artisan_id,image_path,status").eq("status","approved").order("created_at",{ascending:false}).limit(3);
   if(error){grid.innerHTML='<p class="empty-message">The artisan-work catalogue will be available after the portal database migration is applied.</p>';return;}
   if(!data?.length){grid.innerHTML='<p class="empty-message">No approved artisan products have been submitted yet.</p>';return;}
@@ -47,14 +52,11 @@ async function loadFeaturedProducts(){
   grid.innerHTML=cards.join("");
 }
 async function loadStats(){
-  const queries=[
-    ["placeStat",supabaseClient.from("heritage_places").select("id",{count:"exact",head:true}).eq("is_approved",true)],
-    ["artisanStat",supabaseClient.from("artisan_profiles").select("id",{count:"exact",head:true}).eq("status","approved")]
-  ];
-  await Promise.all(queries.map(async([elementId,query])=>{
-    const {count,error}=await query;
-    if(!error&&typeof count==="number")document.getElementById(elementId).textContent=count;
-  }));
+  const {count:placeCount,error:placeError}=await supabaseClient.from("heritage_places").select("id",{count:"exact",head:true}).eq("is_approved",true);
+  if(!placeError&&typeof placeCount==="number")document.getElementById("placeStat").textContent=placeCount;
+  if(window.PORTAL_MODERATION_SCHEMA_READY!==true)return;
+  const {count:artisanCount,error:artisanError}=await supabaseClient.from("artisan_profiles").select("id",{count:"exact",head:true}).eq("status","approved");
+  if(!artisanError&&typeof artisanCount==="number")document.getElementById("artisanStat").textContent=artisanCount;
   const [culture,crafts]=await Promise.all([
     supabaseClient.from("cultural_entries").select("id",{count:"exact",head:true}).eq("status","approved"),
     supabaseClient.from("craft_entries").select("id",{count:"exact",head:true}).eq("status","approved")
