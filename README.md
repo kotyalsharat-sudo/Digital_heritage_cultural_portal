@@ -50,6 +50,12 @@ Before administrators can use `admin.html`, add an authorized user's UUID to `pu
 
 The dashboard uses the `is_portal_admin()` RPC before showing any management interface, then relies on table RLS for all reads and writes. It supports artisan/product review, searchable status filters, and add/edit/approval controls for heritage, culture, and craft records. It intentionally remains unavailable while `PORTAL_MODERATION_SCHEMA_READY` is false.
 
+## Validation status
+
+The latest local browser pass at a 390 px viewport verified the English/Kannada switch and saved language preference across the site pages, 31 district cards with distinct image URLs, Bagalkot's three approved heritage records and a Badami detail page, and six entries each in the culture and craft reference collections. No page or console errors or horizontal overflow appeared in that pass. Application JavaScript syntax checks and `git diff --check` also passed.
+
+Artisan sign-in, profile/product submission, image uploads, admin moderation writes and live RLS/Storage enforcement have not been end-to-end tested. They remain gated because the moderation migrations are not deployed and the live schema/policies have not been reviewed with privileged access.
+
 ## Static deployment
 
 Deploy the repository root to a static host such as GitHub Pages or Netlify. Configure the Supabase redirect URL for authentication if email confirmation or redirects are enabled.
