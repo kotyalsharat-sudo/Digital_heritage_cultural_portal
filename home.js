@@ -1,9 +1,70 @@
-(async function () {
-  if (!window.supabaseClient) return;
-  const [{ count: placeCount, error: placeError }, { count: cultureCount, error: cultureError }] = await Promise.all([
-    supabaseClient.from("heritage_places").select("id", { count:"exact", head:true }).eq("is_approved", true),
-    supabaseClient.from("heritage_places").select("id", { count:"exact", head:true }).eq("is_approved", true).in("category", ["Cultural", "Traditional"])
+const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const homeDistricts=["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapura","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"];
+const cardImage=(src,alt,source,credit,license)=>src?`<figure class="image-frame"><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.closest('.image-frame').classList.add('image-unavailable');this.remove()"><figcaption><a href="${escapeHtml(source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(credit)} · ${escapeHtml(license)}</a></figcaption></figure>`:'<div class="image-unavailable" aria-label="Photograph not yet verified"><span>Photograph pending verification</span></div>';
+
+function renderCultureCards(items){
+  const grid=document.getElementById("cultureHighlights");
+  grid.innerHTML=items.slice(0,3).map(item=>`<article class="story-card"><span class="card-tag">${escapeHtml(item.type||"Cultural tradition")}</span><h3>${escapeHtml(item.name)}</h3><p class="card-district">${escapeHtml(item.district||"Karnataka")}</p><p>${escapeHtml(item.description)}</p><p class="story-significance">${escapeHtml(item.significance||"")}</p><a class="text-link" href="${escapeHtml(item.source||"category.html?category=Cultural")}" target="${item.source?"_blank":"_self"}" rel="noopener noreferrer">Source & further reading →</a></article>`).join("");
+}
+function renderCraftCards(items){
+  document.getElementById("craftHighlights").innerHTML=items.slice(0,4).map(item=>`<a class="craft-chip" href="category.html?category=Traditional"><span>${escapeHtml(item.district||"Karnataka")}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p></a>`).join("");
+}
+function renderDistrictPreview(){
+  const media=window.HERITAGE_MEDIA||{};
+  const teaserDistricts=["Belagavi","Bengaluru Rural","Chitradurga"];
+  document.getElementById("districtPreview").innerHTML=teaserDistricts.filter(district=>media[district]).map(district=>{
+    const asset=media[district];
+    return `<a class="district-preview-card" href="district.html?district=${encodeURIComponent(district)}"><img src="${escapeHtml(asset.image)}" alt="${escapeHtml(asset.place)} in ${escapeHtml(district)}" loading="lazy" onerror="this.closest('.district-preview-card').classList.add('image-unavailable');this.remove()"><span>${escapeHtml(district)}</span></a>`;
+  }).join("");
+}
+async function loadFeaturedPlaces(){
+  const grid=document.getElementById("featuredPlaces");
+  const {data,error}=await supabaseClient.from("heritage_places").select("id,name,district,description,image_url").eq("is_approved",true).eq("category","Historical").order("name").limit(100);
+  if(error){grid.innerHTML='<p class="empty-message">Approved heritage places could not be loaded. Please try again later.</p>';return;}
+  const media=window.HERITAGE_MEDIA||{};
+  const featuredDistricts=["Ballari","Bidar","Chikkamagaluru"];
+  const featured=featuredDistricts.map(district=>{
+    const asset=media[district];
+    const record=data.find(item=>item.name.toLowerCase().includes(asset.place.toLowerCase())||asset.place.toLowerCase().includes(item.name.toLowerCase()));
+    return record?{...record,asset}:null;
+  }).filter(Boolean);
+  if(!featured.length){grid.innerHTML='<p class="empty-message">Featured places will appear when approved records are available.</p>';return;}
+  grid.innerHTML=featured.map(place=>`<article class="feature-card">${cardImage(place.image_url||place.asset.image,`${place.name}, ${place.district}`,place.asset.source,place.asset.credit,place.asset.license)}<div class="card-content"><span class="card-tag">${escapeHtml(place.district)}</span><h3>${escapeHtml(place.name)}</h3><p>${escapeHtml(place.description||"Explore this heritage place and its regional history.")}</p><a class="text-link" href="details.html?id=${encodeURIComponent(place.id)}">Discover this place →</a></div></article>`).join("");
+}
+async function loadFeaturedProducts(){
+  const grid=document.getElementById("featuredProducts");
+  const {data,error}=await supabaseClient.from("artisan_products").select("id,name,description,craft_category,artisan_id,image_path,status").eq("status","approved").order("created_at",{ascending:false}).limit(3);
+  if(error){grid.innerHTML='<p class="empty-message">The artisan-work catalogue will be available after the portal database migration is applied.</p>';return;}
+  if(!data?.length){grid.innerHTML='<p class="empty-message">No approved artisan products have been submitted yet.</p>';return;}
+  const cards=await Promise.all(data.map(async item=>{
+    let image="";
+    if(item.image_path){
+      const {data:signed,error:signError}=await supabaseClient.storage.from("artisan-work").createSignedUrl(item.image_path,3600);
+      if(!signError)image=signed.signedUrl;
+    }
+    return `<article class="feature-card">${image?`<img class="feature-image" src="${escapeHtml(image)}" alt="${escapeHtml(item.name)}" loading="lazy">`:'<div class="image-unavailable"><span>Photograph not available</span></div>'}<div class="card-content"><span class="card-tag">${escapeHtml(item.craft_category)}</span><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.description)}</p></div></article>`;
+  }));
+  grid.innerHTML=cards.join("");
+}
+async function loadStats(){
+  const queries=[
+    ["placeStat",supabaseClient.from("heritage_places").select("id",{count:"exact",head:true}).eq("is_approved",true)],
+    ["artisanStat",supabaseClient.from("artisan_profiles").select("id",{count:"exact",head:true}).eq("status","approved")]
+  ];
+  await Promise.all(queries.map(async([elementId,query])=>{
+    const {count,error}=await query;
+    if(!error&&typeof count==="number")document.getElementById(elementId).textContent=count;
+  }));
+  const [culture,crafts]=await Promise.all([
+    supabaseClient.from("cultural_entries").select("id",{count:"exact",head:true}).eq("status","approved"),
+    supabaseClient.from("craft_entries").select("id",{count:"exact",head:true}).eq("status","approved")
   ]);
-  if (!placeError && typeof placeCount === "number") document.getElementById("placeStat").textContent = placeCount;
-  if (!cultureError && typeof cultureCount === "number") document.getElementById("cultureStat").textContent = cultureCount;
-})();
+  if(!culture.error&&!crafts.error&&typeof culture.count==="number"&&typeof crafts.count==="number"){
+    document.getElementById("cultureStat").textContent=culture.count+crafts.count;
+  }
+}
+
+renderDistrictPreview();
+renderCultureCards(window.PORTAL_CULTURE);
+renderCraftCards(window.PORTAL_CRAFTS);
+Promise.all([loadFeaturedPlaces(),loadFeaturedProducts(),loadStats()]);

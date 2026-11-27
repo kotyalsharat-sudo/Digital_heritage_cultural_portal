@@ -1,51 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Heritage Karnataka | Digital Heritage Portal</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover Karnataka's historic places, cultural traditions, crafts and artisan community.">
+  <title>Heritage Karnataka | Discover the stories of Karnataka</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header class="navbar">
-  <a href="index.html" class="logo">Heritage<span> Karnataka</span></a>
+<header class="navbar site-header">
+  <a href="index.html" class="logo" aria-label="Heritage Karnataka home">Heritage<span> Karnataka</span></a>
   <nav aria-label="Primary navigation">
     <a href="index.html" data-i18n="nav.home">Home</a>
-    <a href="#explore" data-i18n="nav.explore">Explore Heritage</a>
-    <a href="districts.html" data-i18n="nav.places">Historical Places</a>
-    <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture & Festivals</a>
-    <a href="category.html?category=Traditional" data-i18n="nav.arts">Arts & Crafts</a>
+    <a href="#discover" data-i18n="nav.explore">Discover</a>
+    <a href="districts.html" data-i18n="nav.places">Places</a>
+    <a href="category.html?category=Cultural" data-i18n="nav.culture">Culture</a>
+    <a href="category.html?category=Traditional" data-i18n="nav.arts">Crafts</a>
     <a href="artisans.html" data-i18n="nav.artisans">Artisans</a>
   </nav>
   <button id="languageBtn" class="language-btn" type="button" aria-label="Switch language">ಕನ್ನಡ</button>
 </header>
 <main>
-  <section class="hero" id="home"><div class="hero-content">
-    <p class="eyebrow" data-i18n="home.eyebrow">DISCOVER THE HERITAGE OF KARNATAKA</p>
-    <h1 data-i18n="home.title">Every Place Has a Story</h1>
-    <p class="hero-description" data-i18n="home.description">Explore Karnataka's historical places, vibrant culture, festivals, traditional arts and talented artisans.</p>
-    <a href="#explore" class="primary-btn" data-i18n="home.cta">Explore Heritage ↓</a>
-  </div></section>
-  <section class="stats-strip" aria-label="Karnataka heritage highlights">
-    <div><strong id="districtStat">31</strong><span data-i18n="stats.districts">Districts</span></div>
-    <div><strong id="placeStat">68</strong><span data-i18n="stats.places">Approved heritage places</span></div>
-    <div><strong id="cultureStat">—</strong><span data-i18n="stats.culture">Culture & crafts</span></div>
-  </section>
-  <section class="category-section" id="explore">
-    <div class="section-heading"><p class="eyebrow" data-i18n="home.exploreEyebrow">EXPLORE KARNATAKA</p><h2 data-i18n="home.exploreTitle">Explore Our Heritage</h2><p data-i18n="home.exploreDescription">Choose a category to discover the stories, places and people that make Karnataka unique.</p></div>
-    <div class="category-grid">
-      <a class="category-card" href="districts.html"><img src="h_c_pride.png" alt="Karnataka historical architecture"><div class="category-card-content"><span class="card-tag">01 · EXPLORE BY DISTRICT</span><h3 data-i18n="nav.places">Historical Places</h3><p data-i18n="cards.places">Explore forts, temples, palaces, monuments and archaeological sites across all 31 districts.</p><span class="text-link" data-i18n="cards.placesLink">Explore districts →</span></div></a>
-      <a class="category-card" href="category.html?category=Cultural"><img src="h_c_pride.png" alt="Karnataka cultural heritage"><div class="category-card-content"><span class="card-tag">02 · CULTURAL IDENTITY</span><h3 data-i18n="nav.culture">Culture & Festivals</h3><p data-i18n="cards.culture">Discover regional festivals, folk performances, music, dance and cultural celebrations.</p><span class="text-link" data-i18n="cards.cultureLink">Explore culture →</span></div></a>
-      <a class="category-card" href="category.html?category=Traditional"><img src="h_c_pride.png" alt="Traditional crafts of Karnataka"><div class="category-card-content"><span class="card-tag">03 · LIVING TRADITIONS</span><h3 data-i18n="nav.arts">Traditional Arts & Crafts</h3><p data-i18n="cards.arts">Learn about handloom, wood carving, metal craft, pottery and traditional skills.</p><span class="text-link" data-i18n="cards.artsLink">Explore traditions →</span></div></a>
-      <a class="category-card" href="artisans.html"><img src="h_c_pride.png" alt="Artisan craft heritage"><div class="category-card-content"><span class="card-tag">04 · PEOPLE & CRAFT</span><h3 data-i18n="nav.artisans">Artisans</h3><p data-i18n="cards.artisans">Meet traditional makers and discover their work, stories and photographs.</p><span class="text-link" data-i18n="cards.artisansLink">Discover artisans →</span></div></a>
+  <section class="hero hero-home">
+    <div class="hero-content">
+      <p class="eyebrow" data-i18n="home.eyebrow">A LAND OF LIVING HERITAGE</p>
+      <h1 data-i18n="home.title">Discover the stories of Karnataka</h1>
+      <p class="hero-description" data-i18n="home.description">Explore remarkable places, living traditions and the people who keep Karnataka's heritage alive.</p>
+      <div class="hero-actions"><a href="districts.html" class="primary-btn" data-i18n="home.cta">Explore heritage</a><a href="#introduction" class="hero-text-link" data-i18n="home.learn">Our story</a></div>
     </div>
+    <a class="image-credit hero-credit" href="https://commons.wikimedia.org/wiki/File:7th_-_9th_century_Hindu_and_Jain_temples,_Pattadakal_monuments_Karnataka_7.jpg" target="_blank" rel="noopener noreferrer">Pattadakal · CC BY-SA 4.0 · Sarah Welch</a>
+  </section>
+  <section class="stats-strip" aria-label="Heritage portal statistics">
+    <div><strong id="districtStat">31</strong><span data-i18n="stats.districts">Districts</span></div>
+    <div><strong id="placeStat">—</strong><span data-i18n="stats.places">Approved places</span></div>
+    <div><strong id="cultureStat">—</strong><span data-i18n="stats.culture">Culture & craft entries</span></div>
+    <div><strong id="artisanStat">—</strong><span data-i18n="stats.artisans">Featured artisans</span></div>
+  </section>
+  <section class="intro-section content-section" id="introduction">
+    <div class="intro-copy">
+      <p class="eyebrow" data-i18n="intro.eyebrow">A SHARED CULTURAL LANDSCAPE</p>
+      <h2 data-i18n="intro.title">Many histories. One living heritage.</h2>
+      <p data-i18n="intro.body">From the Western Ghats to the Deccan plateau and the coast, Karnataka's heritage is shaped by many communities, languages and centuries of exchange. This portal brings together places, traditions and makers to support discovery and learning.</p>
+      <a class="text-link" href="districts.html" data-i18n="intro.link">Explore the map of heritage →</a>
+    </div>
+    <figure class="intro-image">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/BANGALORE_PALACE.jpg/960px-BANGALORE_PALACE.jpg" alt="Bengaluru Palace, a historic landmark in Bengaluru Urban" loading="lazy">
+      <figcaption><a href="https://commons.wikimedia.org/wiki/File:BANGALORE_PALACE.jpg" target="_blank" rel="noopener noreferrer">Bengaluru Palace · CC BY-SA 4.0 · Basavaraj M</a></figcaption>
+    </figure>
+  </section>
+  <section class="feature-section" id="featured-places">
+    <div class="section-heading section-heading-split"><div><p class="eyebrow" data-i18n="places.eyebrow">STONE, STORY AND PLACE</p><h2 data-i18n="places.title">Places that hold history</h2></div><a class="text-link" href="districts.html" data-i18n="places.link">Browse all districts →</a></div>
+    <div class="feature-grid" id="featuredPlaces"><p class="empty-message">Loading approved heritage places…</p></div>
+  </section>
+  <section class="district-teaser" id="discover">
+    <div class="section-heading section-heading-split"><div><p class="eyebrow" data-i18n="districts.eyebrow">DISCOVER YOUR WAY</p><h2 data-i18n="districts.title">31 districts, countless stories</h2><p data-i18n="districts.description">Explore the state's heritage by district and find its approved historical places.</p></div><a class="text-link" href="districts.html" data-i18n="districts.link">See all 31 districts →</a></div>
+    <div class="district-preview-grid" id="districtPreview"></div>
+  </section>
+  <section class="feature-section culture-home">
+    <div class="section-heading section-heading-split"><div><p class="eyebrow" data-i18n="culture.eyebrow">TRADITIONS THAT BRING US TOGETHER</p><h2 data-i18n="culture.title">Culture, celebrations and performance</h2><p data-i18n="culture.description">Read about festivals, performance traditions and cultural practices across Karnataka.</p></div><a class="text-link" href="category.html?category=Cultural" data-i18n="culture.link">Explore culture →</a></div>
+    <div class="story-grid" id="cultureHighlights"></div>
+  </section>
+  <section class="crafts-home">
+    <div class="crafts-copy"><p class="eyebrow" data-i18n="crafts.eyebrow">KNOWLEDGE PASSED HAND TO HAND</p><h2 data-i18n="crafts.title">The art of making</h2><p data-i18n="crafts.description">Discover Karnataka's handloom, painting, metalwork, embroidery and woodcraft traditions.</p><a class="primary-btn" href="category.html?category=Traditional" data-i18n="crafts.link">Explore arts & crafts</a></div>
+    <div class="craft-highlight-grid" id="craftHighlights"></div>
+  </section>
+  <section class="artisan-spotlight">
+    <div class="artisan-spotlight-image" aria-hidden="true"></div>
+    <div class="artisan-spotlight-copy"><p class="eyebrow" data-i18n="artisan.eyebrow">MADE BY HAND, SHARED WITH PRIDE</p><h2 data-i18n="artisan.title">Meet the people behind the craft</h2><p data-i18n="artisan.description">Explore approved artisan profiles and handmade work—or share your own practice with the community.</p><div class="hero-actions"><a href="artisans.html" class="primary-btn" data-i18n="artisan.discover">Discover artisans</a><a href="artisans.html#authArea" class="text-link" data-i18n="artisan.join">Share your work →</a></div></div>
+  </section>
+  <section class="featured-products feature-section">
+    <div class="section-heading section-heading-split"><div><p class="eyebrow" data-i18n="products.eyebrow">THE MAKERS' MARKETPLACE</p><h2 data-i18n="products.title">Featured artisan work</h2></div><a class="text-link" href="artisans.html" data-i18n="products.link">Meet the artisans →</a></div>
+    <div class="feature-grid" id="featuredProducts"><p class="empty-message">Loading approved artisan work…</p></div>
   </section>
 </main>
-<footer><p>Heritage Karnataka | Digital Heritage & Cultural Portal</p><p data-i18n="footer.tagline">Preserving our past, inspiring our future.</p></footer>
+<footer class="site-footer">
+  <div class="footer-main"><div><a href="index.html" class="logo footer-logo">Heritage<span> Karnataka</span></a><p data-i18n="footer.tagline">Preserving our past, inspiring our future.</p></div>
+    <div><h2 data-i18n="footer.discover">Discover</h2><a href="districts.html" data-i18n="nav.places">Historical places</a><a href="category.html?category=Cultural" data-i18n="nav.culture">Culture & festivals</a><a href="category.html?category=Traditional" data-i18n="nav.arts">Arts & crafts</a></div>
+    <div><h2 data-i18n="footer.community">Community</h2><a href="artisans.html" data-i18n="nav.artisans">Artisans</a><a href="admin.html">Administrator access</a></div>
+  </div>
+  <div class="footer-bottom"><span>© Heritage Karnataka · Digital Heritage & Cultural Portal</span><a href="README.md">Project & setup information</a></div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
+<script src="content-data.js"></script>
+<script src="heritage-media.js"></script>
 <script src="language.js"></script>
 <script src="home.js"></script>
-</body></html>
+</body>
+</html>

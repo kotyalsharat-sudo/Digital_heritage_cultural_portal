@@ -18,7 +18,6 @@ html {
 }
 
 body {
-    font-family: Arial, sans-serif;
     font-family: "Noto Sans Kannada", Arial, sans-serif;
     background: var(--cream);
     color: var(--dark);
@@ -355,3 +354,89 @@ footer p + p {
 .admin-shell{display:grid;grid-template-columns:220px 1fr;min-height:70vh}.admin-sidebar{background:#28231f;padding:24px}.admin-sidebar button{display:block;width:100%;margin-bottom:8px;padding:11px;text-align:left;border:0;border-radius:5px;background:transparent;color:#fff;cursor:pointer}.admin-sidebar button.active{background:var(--gold);color:#24180f}.admin-main{padding:30px}.admin-table{width:100%;border-collapse:collapse;background:#fff}.admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #eee5d9;text-align:left}.action-btn{border:0;border-radius:5px;padding:7px 9px;margin:2px;cursor:pointer}.approve-btn{background:#dcefe1;color:#24643a}.reject-btn{background:#f8dfdc;color:#842b24}
 @media(max-width:850px){.stats-strip{margin:20px 5%}.artisan-layout,.admin-shell{grid-template-columns:1fr}.admin-sidebar{display:flex;overflow-x:auto}.admin-sidebar button{width:auto;white-space:nowrap}.artisan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.stats-strip{grid-template-columns:1fr}.stats-strip div{border-right:0;border-bottom:1px solid #eee5d9}.stats-strip div:last-child{border-bottom:0}.filter-bar{flex-direction:column}.filter-bar select{max-width:none}.form-grid,.artisan-grid{grid-template-columns:1fr}.hero-content{padding:0 7%}.navbar nav{order:3;width:100%;justify-content:flex-start}.admin-table{display:block;overflow-x:auto}}
+
+/* Homepage editorial layout */
+:root{--ink:#252722;--forest:#183c34;--sage:#dfe8df;--clay:#9a4f34;--paper:#fbf8f2;--line:#e6ded1;--shadow:0 18px 48px rgba(34,39,32,.10)}
+body{background:var(--paper);color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b87b2c;outline-offset:3px}
+.site-header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px);padding-inline:6%;min-height:78px}
+.site-header nav{gap:clamp(12px,2vw,28px)}
+.site-header nav a{font-size:13px;font-weight:600;white-space:nowrap}
+.hero-home{min-height:min(690px,76vh);padding:90px 8%;position:relative;background-image:linear-gradient(90deg,rgba(13,28,25,.80),rgba(17,35,29,.28) 67%,rgba(17,35,29,.06)),url("https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/7th_-_9th_century_Hindu_and_Jain_temples%2C_Pattadakal_monuments_Karnataka_7.jpg/960px-7th_-_9th_century_Hindu_and_Jain_temples%2C_Pattadakal_monuments_Karnataka_7.jpg");background-position:center 45%;background-size:cover}
+.hero-home .hero-content{max-width:720px;color:#fff}
+.hero-home h1{font-size:clamp(44px,7vw,82px);letter-spacing:-.04em;text-wrap:balance}
+.hero-home .eyebrow,.feature-section .eyebrow,.intro-section .eyebrow,.district-teaser .eyebrow,.crafts-home .eyebrow,.artisan-spotlight .eyebrow{color:#bb8d51}
+.hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.hero-text-link{color:#fff;font-weight:700;text-decoration:none}
+.hero-credit{position:absolute;right:5%;bottom:18px}
+.image-credit,.intro-image figcaption{font-size:11px;color:#fff;text-decoration:none;text-shadow:0 1px 5px #000}
+.stats-strip{max-width:1080px;margin:-35px auto 0;border-radius:12px;box-shadow:var(--shadow);grid-template-columns:repeat(4,1fr)}
+.stats-strip div{padding:25px 16px}
+.stats-strip strong{color:var(--forest);font-size:34px}
+.intro-section{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:7%;max-width:1250px;margin:auto;padding-block:110px}
+.intro-copy h2,.crafts-copy h2,.artisan-spotlight h2{font:600 clamp(34px,4.2vw,54px)/1.12 Georgia,serif;letter-spacing:-.025em;color:var(--forest);margin:12px 0 20px}
+.intro-copy>p:not(.eyebrow),.crafts-copy>p:not(.eyebrow),.artisan-spotlight-copy>p:not(.eyebrow){color:var(--muted);max-width:570px;font-size:16px}
+.intro-image{margin:0;position:relative}
+.intro-image img{display:block;width:100%;height:380px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow)}
+.intro-image figcaption{position:absolute;right:12px;bottom:12px;background:#1e2922a8;padding:5px 8px;border-radius:4px}
+.intro-image figcaption a{color:white}
+.feature-section,.district-teaser{padding:80px 7%}
+.feature-section{background:#f1ece2}
+.section-heading-split{display:flex;justify-content:space-between;align-items:end;gap:25px;max-width:1200px;text-align:left;margin:0 auto 34px}
+.section-heading-split h2{font:600 clamp(32px,4vw,48px)/1.13 Georgia,serif;letter-spacing:-.025em;color:var(--forest)}
+.section-heading-split>div>p:last-child{color:var(--muted);margin-top:12px;max-width:620px}
+.section-heading-split>.text-link{white-space:nowrap;margin-bottom:8px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px;margin:0 auto}
+.feature-card{overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:11px;transition:transform .22s,box-shadow .22s}
+.feature-card:hover,.district-preview-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.image-frame{height:240px;margin:0;position:relative;background:var(--sage)}
+.image-frame>img,.feature-image{width:100%;height:240px;display:block;object-fit:cover}
+.image-frame figcaption{position:absolute;right:8px;bottom:7px;background:#15241fbb;padding:4px 7px;border-radius:4px;font-size:10px}
+.image-frame figcaption a{color:#fff;text-decoration:none}
+.feature-card .card-content{padding:23px}
+.feature-card h3,.story-card h3,.craft-chip h3{font:600 23px/1.2 Georgia,serif;color:var(--forest);margin:5px 0 10px}
+.feature-card .text-link{margin-top:12px}
+.image-unavailable{height:240px;display:grid;place-items:center;background:linear-gradient(140deg,#e7e2d6,#ccd8cd);color:#4d5e51;text-align:center;padding:20px}
+.image-unavailable span{font-size:13px;font-weight:600}
+.district-teaser{background:var(--forest);color:#fff}
+.district-teaser .section-heading-split h2,.district-teaser .section-heading-split>div>p:last-child{color:#fff}
+.district-teaser .text-link{color:#f1c782}
+.district-preview-grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.district-preview-card{height:155px;position:relative;overflow:hidden;border-radius:8px;color:white;text-decoration:none;transition:transform .2s,box-shadow .2s;background:#324b40}
+.district-preview-card img{height:100%;width:100%;object-fit:cover}
+.district-preview-card:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.district-preview-card>span{position:absolute;z-index:1;bottom:12px;left:12px;font-weight:700;font-size:13px}
+.district-preview-card.image-unavailable{display:none}
+.culture-home{background:#fbf8f2}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1200px;margin:auto}
+.story-card{border:1px solid var(--line);border-radius:10px;padding:27px;background:#fff}
+.story-card>p{color:var(--muted);font-size:14px}
+.story-significance{border-left:2px solid #c18b49;padding-left:13px;margin:15px 0}
+.story-card .text-link{margin-top:10px}
+.crafts-home{display:grid;grid-template-columns:.75fr 1.25fr;gap:7%;align-items:center;padding:90px 8%;background:#e8dfd1}
+.crafts-copy .primary-btn{margin-top:25px}
+.craft-highlight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.craft-chip{display:block;min-height:160px;padding:20px;background:#fdfbf7;border:1px solid #ded5c7;border-radius:9px;color:var(--ink);text-decoration:none;transition:transform .2s}
+.craft-chip:hover{transform:translateY(-3px)}
+.craft-chip>span{color:var(--clay);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.craft-chip h3{margin:7px 0}
+.craft-chip p{font-size:13px;color:var(--muted)}
+.artisan-spotlight{display:grid;grid-template-columns:1fr 1fr;min-height:400px;background:var(--forest);color:white}
+.artisan-spotlight-image{background:radial-gradient(ellipse at 74% 44%,#c88745 0 3%,transparent 3.4%),radial-gradient(ellipse at 70% 48%,#744632 0 10%,transparent 10.5%),radial-gradient(ellipse at 66% 52%,#cf9b61 0 19%,transparent 19.5%),linear-gradient(135deg,#203f35,#101f1b 65%,#4b3828)}
+.artisan-spotlight-copy{align-self:center;padding:60px 10%}
+.artisan-spotlight h2{color:#fff}
+.artisan-spotlight-copy>p:not(.eyebrow){color:#e2e8e2}
+.artisan-spotlight .text-link{color:#f1c782}
+.featured-products{background:#f1ece2}
+.site-footer{padding:55px 7% 22px;background:#202923;color:#f5f0e7;text-align:left}
+.footer-main{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1200px;margin:0 auto 40px}
+.footer-main>div{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.footer-logo{color:white}
+.footer-main h2{font:600 16px Georgia,serif;margin-bottom:5px}
+.footer-main p,.footer-main a:not(.logo),.footer-bottom{color:#d0d5cd;font-size:13px}
+.footer-main a:not(.logo){text-decoration:none}
+.footer-main a:hover,.footer-bottom a:hover{color:#f1c782}
+.footer-bottom{border-top:1px solid #ffffff25;padding-top:18px;display:flex;justify-content:space-between;gap:20px;max-width:1200px;margin:auto}
+.footer-bottom a{color:inherit}
+@media(max-width:900px){.intro-section{padding-block:75px;gap:35px}.district-preview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-grid{grid-template-columns:1fr}.crafts-home{grid-template-columns:1fr}.artisan-spotlight-copy{padding:45px 8%}}
+@media(max-width:650px){.site-header{position:relative;padding-inline:5%}.site-header nav{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;width:100%;order:3;padding:3px 0 8px}.site-header nav a{font-size:12px}.hero-home{min-height:590px;padding:70px 6%}.hero-home h1{font-size:49px}.stats-strip{grid-template-columns:repeat(2,1fr);margin:15px 5%}.stats-strip div:nth-child(2){border-right:0}.stats-strip div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats-strip strong{font-size:27px}.intro-section{grid-template-columns:1fr;padding-block:60px}.intro-image img{height:270px}.feature-section,.district-teaser{padding:60px 5%}.section-heading-split{display:block}.section-heading-split>.text-link{display:inline-block;margin-top:12px}.feature-grid{grid-template-columns:1fr}.district-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.district-preview-card{height:130px}.crafts-home{padding:60px 6%}.craft-highlight-grid{grid-template-columns:1fr}.artisan-spotlight{grid-template-columns:1fr}.artisan-spotlight-image{min-height:250px}.artisan-spotlight-copy{padding:40px 6%}.footer-main{grid-template-columns:1fr 1fr}.footer-main>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}.hero-credit{right:4%;bottom:12px}}
